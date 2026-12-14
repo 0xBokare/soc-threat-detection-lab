@@ -62,3 +62,6 @@ local-runs/
 .venv/
 node_modules/
 *.py[cod]
+# Locally rendered report files
+/report.html
+/report.pdf

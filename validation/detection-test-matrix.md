@@ -53,7 +53,7 @@ The runner changes one condition at a time in memory. Each supported mutation mu
 
 ## Reproduce the offline checks
 
-From the repository root use Python 3.9+ and a maintained Node.js release. The Python and JavaScript checks use standard libraries. The [validator regression tests](test_checker.py) supply invalid inputs in memory.
+From the repository root use Python 3.9+ and a maintained Node.js release. The Python and JavaScript checks use standard libraries. The [validator tests](test_checker.py) supply invalid inputs in memory. [SSH reconciliation tests](test_reconcile_ssh.py) cover synthetic comparisons and the two single-export limitations.
 
 ```sh
 python3 -IB validation/check_evidence.py
@@ -62,6 +62,6 @@ node validation/run-fixtures.mjs
 bash -n scripts/health-linux.sh
 ```
 
-The [workflow](../.github/workflows/validate.yml) runs with read-only repository permissions. The checker parses JSON and XML, recognizes two comment-only historical notes, checks the CSV against the evidence folders, and verifies pinned historical rules and the normalized manifest digest. It follows the repository's inline Markdown links and plain headings. It does not verify external URLs or evaluate the proposed DQL.
+The [workflow](../.github/workflows/validate.yml) runs with read-only repository permissions. The checker parses JSON and XML, recognizes two comment-only historical notes, checks the CSV against the evidence folders, and verifies pinned historical rules and the normalized manifest digest. It follows the repository's inline Markdown links and plain headings. The publication check flags high-confidence key and token formats and private export filenames. It cannot detect every secret or inspect screenshot pixels. External URLs and DQL execution remain outside CI.
 
 For the next run, follow the [manual guide](manual-lab.md). Record **FAIL** on a mismatch and **BLOCKED** for a missing prerequisite. Preserve negative results. Count the December 14 pair as one exercise. The sample cannot support an accuracy, recall, false positive rate or response time estimate.

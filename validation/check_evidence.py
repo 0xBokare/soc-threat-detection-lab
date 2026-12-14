@@ -51,6 +51,25 @@ def inventory():
     return files
 
 
+# High-confidence patterns only. Never log matched contents or upload raw evidence.
+CREDENTIAL = re.compile(
+    rb"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|"
+    rb"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|"
+    rb"(?:AKIA|ASIA)[A-Z0-9]{16})\b"
+)
+
+
+def publication_guard(files):
+    for path in files:
+        name = path.name.lower()
+        require(name not in {"client.keys", "authd.pass", "id_rsa", "id_ed25519"}
+                and not name.startswith((".env", "wazuh-install-files", "wazuh-passwords"))
+                and path.suffix.lower() not in {".key", ".p12", ".pfx", ".evtx", ".pcap", ".pcapng"},
+                f"Private material needs review in {path.name}")
+        if path.suffix.lower() not in {".png", ".pdf"}:
+            require(not CREDENTIAL.search(path.read_bytes()), f"Credential pattern in {path.name}")
+
+
 def evidence(files):
     with MANIFEST.open(encoding="utf-8", newline="") as f:
         data = csv.DictReader(f)
@@ -242,6 +261,18 @@ def proposals(alerts, xml):
         require(queries and names, f"Missing hunt details {key}")
         for name in re.findall(r"`([^`]+)`", names[0]) + re.findall(r"\b([\w.]+):", " ".join(queries)):
             field(alerts[key], name, f"Hunt {key}")
+    channel = xml["configurations/examples/windows-agent.xml"].find("localfile")
+    require(channel.findtext("location") == "Microsoft-Windows-Sysmon/Operational" and
+            channel.findtext("log_format") == "eventchannel", "Sysmon channel")
+    expected = {"1": "ProcessCreate", "3": "NetworkConnect", "11": "FileCreate"}
+    ids = re.findall(r"EventID\s*=\s*(\d+)", channel.findtext("query", ""))
+    require(sorted(ids) == sorted(expected), "Expected Windows channel event IDs")
+    policy = xml["configurations/examples/sysmon.xml"].find("EventFiltering")
+    for tag in expected.values():
+        element = policy.find(tag)
+        require(element is not None and element.get("onmatch") == "include" and len(element),
+                f"Missing example Sysmon filter {tag}")
+
     rules = xml["rules/experimental/wazuh.xml"].findall("rule")
     parents = {rule.get("id"): rule.findtext("if_sid") for rule in rules}
     require(len(rules) == len(parents) and parents == {
@@ -284,6 +315,7 @@ def native_templates(docs, xml):
 
 def main():
     files = inventory()
+    publication_guard(files)
     hashes = evidence(files)
     docs, xml = parse_files(files)
     links = navigation(files)
