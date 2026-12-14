@@ -128,7 +128,8 @@ def navigation(files):
                 continue
             rel = unquote(parsed.path)
             dest = (md.parent / rel).resolve() if rel else md
-            require(not parsed.netloc and not rel.startswith("/") and dest in files, (md, url))
+            require(not parsed.netloc and not rel.startswith("/") and
+                    (dest in files or (ROOT in dest.parents and dest.is_dir())), (md, url))
             if parsed.fragment:
                 require(unquote(parsed.fragment) in headings.get(dest, set()), (md, url))
             links[md].append(dest)
