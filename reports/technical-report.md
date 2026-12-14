@@ -1,0 +1,61 @@
+# Technical report · 6–14 December 2026
+
+## Scope and method
+
+Kali hosted the Windows and Ubuntu guests in VirtualBox. Ubuntu combined the manager, indexer, dashboard and network sensor. Compare alert timestamps in UTC with browser timestamps in IST. This review uses 30 case screenshots, 22 setup screenshots and five selected alert documents. See the [evidence manifest](../validation/evidence-manifest.csv).
+
+![Telemetry architecture](../architecture/soc-architecture.png)
+
+## Findings
+
+| Case | Telemetry | Rule | Level | ATT&CK context |
+|---|---|---|---|---|
+| [001 · ICMP network detection](../investigations/01-network-icmp-detection/README.md) | Suricata EVE | 100005 | 5 | Unmapped · T1018 conditional |
+| [002 · SSH authentication failures](../investigations/02-ssh-authentication-failures/README.md) | SSH journal | 5760 | 5 | T1110.001 · context |
+| [003 · PowerShell execution](../investigations/03-powershell-execution/README.md) | Sysmon Event 1 | 92027 | 4 | T1059.001 · execution |
+| [004 · File integrity monitoring](../investigations/04-file-integrity-monitoring/README.md) | Syscheck | 554 | 5 | Unmapped · file addition |
+| [005 · Custom SSH detection](../investigations/05-custom-detection/README.md) | SSH auth.log | 100200 | 10 | T1110 · rule tag |
+
+### ICMP network detection
+
+The flow began at 03:42:05.083341 UTC. The selected packet arrived at 03:45:17.260169 UTC. Type 8 and code 0 identify an echo request. The packet action was allowed. Suricata severity 3 and Wazuh level 5 belong to separate scoring systems.
+
+The selected flow already counted ten packets toward the server. The dashboard also covers multiple tests. The capture supports visibility between these hosts, but the packet cannot be assigned uniquely to one five-request command. Agent 000 identifies the sensor host. The Windows address sits in the network payload.
+
+**Decision** — The sensor and SIEM preserved the expected request fields. Close as a successful connectivity check.
+
+### SSH authentication failures
+
+At 04:31:55 UTC, sshd-session PID 7207 recorded a failed password for `ubantu` from 10.39.148.10 port 45044. The initial plan referenced an invalid username and rules 5710 or 5716. The indexed record names an existing lab account and ends at 5760.
+
+The event belongs to manager 000. Filtering on agent 004 excluded it even though the index contained results. Compare source time, account, process, port and location before counting distinct attempts. T1110.001 and T1021.004 are alert annotations. This record establishes neither a successful login nor lateral movement.
+
+**Decision** — The journal and Wazuh agree on the selected rejection. Close the exercise and retain a duplicate-input follow-up.
+
+### PowerShell execution
+
+Sysmon record 50 gives the creation time as 03:58:51.539 UTC. Parent PID 7380 launched PID 7396 with high integrity. Both images resolve to Windows PowerShell. The child GUID is `{05dc264b-c67b-6b1c-1202-000000001300}`. Use this GUID when following descendants because Windows can reuse a PID.
+
+The Wazuh timestamp follows process creation by 2.889 seconds. This difference includes any clock offset and does not measure dashboard latency. Rule 92027 describes the nested interpreter. The marker identifies this specific run. ATT&CK T1059.001 describes the execution mechanism.
+
+**Decision** — The parent, child and marker agree across the captured views. Close as authorized PowerShell execution.
+
+### File integrity monitoring
+
+The event type is `added`, mode `realtime`, owner and group `root`, permissions `rw-r--r--`, size 47 bytes and inode 401141. The expected SHA-256 is `8fc3c799c69cec3c21272d2243cd614e214a296dc2a9019867923f8b690d7524`. A shorter path in an early search omitted `-new` and would miss this event.
+
+The digest corroborates the content described in the notes. Ownership alone cannot identify the creating process or operator. Only the addition is evidenced here. Modification, deletion and actor attribution require separate evidence.
+
+**Decision** — Real-time addition monitoring worked for the selected file. Keep modification and deletion coverage open for separate tests.
+
+### Custom SSH detection
+
+The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. The first alert arrived at .776 and the second at .856. The notes attribute the pair to auth.log and journald. Only the file document is expanded, so the second location remains unverified.
+
+The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier case ended at 5760. Replay the raw line on the target ruleset to verify the actual chain.
+
+**Decision** — The positive source match is supported. Close the test while keeping duplicate attribution and negative-control testing open.
+
+## Operational follow-up
+
+Review [startup and collection failures](../docs/14-troubleshooting.md) before extending coverage. Preserve a different-source SSH control and collect the second record before enabling recurrence logic. Review the original Sysmon XML against the supported schema. Document file modification and deletion separately. [Open gaps](../validation/detection-gaps.md) · [ATT&CK review](mitre-attack-mapping.md)

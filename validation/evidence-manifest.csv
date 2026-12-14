@@ -1,0 +1,58 @@
+path,origin,sha256
+screenshots/01-infrastructure/01-virtualbox-lab.png,backup/Screenshot_2026-12-06_14_08_10.png,2f49ede17d27fcc1da24b8f40f058d8dff7c0e15e5396919687b9928d56f62d5
+screenshots/01-infrastructure/02-windows-first-desktop.png,backup/Screenshot_2026-12-06_14_11_52.png,629dd345bedb61a9f5246f3ccee1c9008013a514f33f13bdc070623e6b83a877
+screenshots/01-infrastructure/03-ubuntu-tty.png,backup/Screenshot_2026-12-06_14_20_17.png,836e04dc338267bf82260b58a3a27e5d34ad0480a527f3789033203d514bf6c9
+screenshots/01-infrastructure/04-ubuntu-issue-banner.png,backup/Screenshot_2026-12-06_14_33_27.png,19b248a737a149c57dbc2c9b62e1448492d80ecb45a1a55d84188943aeb659ff
+screenshots/02-wazuh/01-quickstart-414.png,backup-1/Screenshot_2026-12-09_06_22_02.png,991821e17bde7c51f4e744ad3250e9e4c28ed03f1ce3eeb27cd966428862d490
+screenshots/05-troubleshooting/01-installer-warnings.png,backup-1/Screenshot_2026-12-09_07_06_40.png,99ad03010cba8e0e1cbbfc268ed92040c71e9d52229e3630887ac23cf3319149
+screenshots/02-wazuh/02-dashboard-login.png,backup-1/Screenshot_2026-12-09_07_23_03.png,ffffe9224e581cd87547d553663a15845f26d5be7b2fd07e78d489a7a882759c
+screenshots/02-wazuh/03-first-overview.png,backup-1/Screenshot_2026-12-09_07_42_18.png,324a4d9db809780934d13fe1c4152cfc75554ae6fb110064869f16726b904900
+screenshots/02-wazuh/04-deploy-first-agent.png,backup-1/Screenshot_2026-12-09_07_43_34.png,2825bfc8c99495168cb5adad42cf3d7f72a131ba53575ab66744971a7ccaef6b
+screenshots/02-wazuh/05-windows-agent-deployment.png,backup-1/Screenshot_2026-12-09_07_43_53.png,be040f11a019c64a31860e332be4f7e6c95732b12f34d1a13aaae21ca8fb398d
+screenshots/02-wazuh/06-agent-management.png,backup-1/Screenshot_2026-12-09_07_50_41.png,9c824242e9238cb77b7d69c0d2d5a4fba7fa169cfaaca50f1432cb5daf3eae85
+screenshots/02-wazuh/07-lab-1-agent-properties.png,backup-1/Screenshot_2026-12-09_08_27_22.png,580cfa2f93cfbb1eb4476b82172dfaaf3dcd20ef2f1d6ade89aa9e352a63cc21
+screenshots/02-wazuh/08-lab-1-group.png,backup-1/Screenshot_2026-12-09_08_28_15.png,b666db91e770494d66857d994f568ccb7df2cb4ca2d9c26dcf3a3678330a0f1b
+screenshots/02-wazuh/09-endpoint-active.png,backup-1/Screenshot_2026-12-09_08_37_13.png,021a15d081d0d4750e827a4c0800f8f0fee1af7e30474afbe2d92957a27c7483
+screenshots/02-wazuh/10-windows-inventory.png,backup-1/Screenshot_2026-12-09_08_43_33.png,f49169b4d374479d6cf4ab2959df6d8c84e03c5ae5bd66c8a70277dc1547fd0b
+screenshots/03-suricata/01-suricata-discover-preflight.png,backup-1/Screenshot_2026-12-09_11_18_29.png,c025546d95bbd143590e840d6d5644c570556efe77ad3c261b2913a42a0c497f
+screenshots/04-sysmon/01-sysmon-package.png,backup-1/Screenshot_2026-12-10_09_59_36.png,6a29ab360c2626c66150b573399582e711bc021b7fc8a2a39401f498eb45579c
+screenshots/05-troubleshooting/02-sysmon-schema-warning.png,backup-1/Screenshot_2026-12-10_10_12_10.png,4f17cf63923deceba99fdb15cde763633d31b5dba146891bc2a018d07ac9a8c0
+screenshots/04-sysmon/02-sysmon-operational-channel.png,backup-1/Screenshot_2026-12-10_10_24_20.png,e8b99425bd5326c52879b6de32d9811540ac305bf677b29140724fff4b68b1a2
+screenshots/04-sysmon/03-sysmon-local-marker.png,backup-1/Screenshot_2026-12-11_08_08_26.png,34e3e230edc16bb46bae3ab87c7bd5c10148b070ad34165c9345aa97a5348000
+screenshots/04-sysmon/04-preflight-sysmon-document.png,backup-1/Screenshot_2026-12-11_08_15_13.png,ea731136b27a583b77368d71775e1488d624a88f2098b74701a349b940e156ce
+screenshots/04-sysmon/05-sysmon-indexed-marker.png,backup-1/Screenshot_2026-12-11_08_35_42.png,369d0e5c111490c4d7fa23b7e1765e815368f55fc2a2b331097ee0c35b353716
+investigations/01-network-icmp-detection/evidence/01-windows-ping.png,scenario-1/1.png,55c85f78a72ce8011c8dce6b6a1682b54e4f84bb8102b1027f4a32c0ac50bce6
+investigations/01-network-icmp-detection/evidence/02-overview.png,scenario-1/2.png,4f3bd0079f8675031ff030114fa94f196472b8d531a5da21fb697ae142a5203c
+investigations/01-network-icmp-detection/evidence/03-hunting-baseline.png,scenario-1/3.png,191fc1dadbf77d2ae41804572b27b6ca481b79d7f059f263538e12d0f9a55194
+investigations/01-network-icmp-detection/evidence/04-icmp-results.png,scenario-1/4.png,68ee3c786bb82e180ea975e3c96872c08a2f1a78fc95b2dc1359279ef19717a2
+investigations/01-network-icmp-detection/evidence/05-sid-1000001.png,scenario-1/5.png,77221cdb3741c1d3d716d648256ee4c184a4272d50ca09f0c5db4f74cb3bffac
+investigations/03-powershell-execution/evidence/01-agent-summary.png,scenario-2/1.png,ab6d4d163bc4f46e0c383dea8e98e3cbfe36b995d89485683dfee8481d523fd2
+investigations/03-powershell-execution/evidence/02-marker-command.png,scenario-2/2.png,c60192130a4dfc825be64a9668098fe0b6c0af5fad285400b0082b25a3b40216
+investigations/03-powershell-execution/evidence/03-event-1.png,scenario-2/3.png,f934728fa08236d4b06b13cf456b74a66e9fe70fb2a6c5bc53f897c2dbd9531a
+investigations/03-powershell-execution/evidence/04-process-results.png,scenario-2/4.png,e96501b3096080045e2abc0d99d84ff61779f75db0328546a1e43c87dea3f361
+investigations/03-powershell-execution/evidence/05-process-details.png,scenario-2/5.png,0c85c76d315ed978d547f8593c7c32ba4b8684be2f340a92a4e723f59f2e8554
+investigations/02-ssh-authentication-failures/evidence/01-ssh-service.png,scenario-3/1.png,3760ae34a30932f11e378e5c6c11ab106654f5d405be4f3cce3b00497dd374c8
+investigations/02-ssh-authentication-failures/evidence/02-collector-edit.png,scenario-3/2.png,89aa310a473ef6216630a1140fbfbf27bb89400b6fbfbbeb119cda9cb59ea156
+investigations/02-ssh-authentication-failures/evidence/03-auth-log-check.png,scenario-3/3.png,8e8a4d2bebef31ce70d7491d9ca557dce03b220dbb92c3d1823709007d328b71
+investigations/02-ssh-authentication-failures/evidence/04-client-session.png,scenario-3/4.png,5094402e779559b60ce5cd4fe8e8a10ad20eb7c768e0fb91afec32c97f241931
+investigations/02-ssh-authentication-failures/evidence/05-journal-failures.png,scenario-3/5.png,7e290be9aac8e2cd333a35da466ed3a99f5972a5da95fd7577df434ec89305ad
+investigations/02-ssh-authentication-failures/evidence/06-six-results.png,scenario-3/7.png,09f6f279290eb3451b126f19011676df92179ae3ec79ce0b651e2ac9b4a49287
+investigations/02-ssh-authentication-failures/evidence/07-journald-detail.png,scenario-3/8.png,f3740e46472ea51d53517ab6549cd7d2d662d3846bb8d9a643a4f1d60c08492e
+investigations/04-file-integrity-monitoring/evidence/01-scheduled-policy.png,scenario-4/1.png,56a7b187fc1c6fc93483c7c6d49b8423ef081d944b0b60a1c421ea5641ec4975
+investigations/04-file-integrity-monitoring/evidence/02-manager-health.png,scenario-4/2.png,6e01e16b612c4c17607971bdf29127e3a4aa960e08c688ee857818ceee73babd
+investigations/04-file-integrity-monitoring/evidence/03-agent-inventory.png,scenario-4/3.png,39afcf9a9391ad61886571877b22f7b523f564e0d0d290304e98f8b177b8c54d
+investigations/04-file-integrity-monitoring/evidence/04-backup.png,scenario-4/4.png,402b84c0119aa2be0ddddd1175b6e315d5811325a965a08e9fe3a210be620d9c
+investigations/04-file-integrity-monitoring/evidence/05-realtime-policy.png,scenario-4/5.png,13321473bf8db5e13924be6f5cc7195cbb1e0edaf62aedc2224a67795e13bafe
+investigations/04-file-integrity-monitoring/evidence/06-create-marker.png,scenario-4/6.png,ce6a4e7126f4359c321c822e27bddccb7d7f5ddd0b152cce95f7d4f5f072f83e
+investigations/04-file-integrity-monitoring/evidence/07-local-alert.png,scenario-4/7.png,bcc2ebf759582166a4a7945850a2ec6c7520963e676d34681475ceed06480559
+investigations/04-file-integrity-monitoring/evidence/08-dashboard-row.png,scenario-4/8.png,afe92d5b527d77f102aa144c3696c4f4e5d6915ee755faa21913f776343f5a0f
+investigations/04-file-integrity-monitoring/evidence/09-file-details.png,scenario-4/9.png,0a2d7b3cab9938cf77f05bb7f97c19ada359c420d652ac988a91072177c1a995
+investigations/05-custom-detection/evidence/01-rule-xml.png,scenario-5/1.png,4c2c88dfc160cc728deaacee22864ecb24d3cccc977e4bdd4501fd6c7aa819f1
+investigations/05-custom-detection/evidence/02-paired-alerts.png,scenario-5/3.png,4a84c9879e6bf82d0f3a192d3c715dd0a4ef8541ab3decfe5d2b142e6ba42919
+investigations/05-custom-detection/evidence/03-custom-results.png,scenario-5/4.png,9658691f7f4540de9725519abb7b6477fa4aa505d9d4591348ac08bb07e203f9
+investigations/05-custom-detection/evidence/04-custom-detail.png,scenario-5/5.png,c2071c6546cc07faef1550f398c03a58f653329c153f52885eaf55f1d728d567
+investigations/01-network-icmp-detection/logs/alert.json,Reformatted JSON from scenario-2,4da5e1b0a7bf34452009ca69cad03fbb359fef861549b9a18e61792a7e0e5321
+investigations/02-ssh-authentication-failures/logs/alert.json,Reformatted JSON from scenario-3,90291c2439d5a159766ae3114a9b3f482b646639ec8cec6a2872b549fed99fc4
+investigations/03-powershell-execution/logs/alert.json,Reformatted JSON from scenario-1,89292bb9a4f9493bc14f54119ef27bd877bb1c86d1d57baa374d9eeb039bfb31
+investigations/04-file-integrity-monitoring/logs/alert.json,Reformatted JSON from scenario-4,a7b72bc197d9d7649b7d87c0971f1529f7f8784bdfd76a60d69e813c48f71c7f
+investigations/05-custom-detection/logs/alert.json,Reformatted JSON from scenario-5,96d5e8259cc2f2ac0acf48fc65895caebc52d3b08a7edcf020b31b8a4dfed317

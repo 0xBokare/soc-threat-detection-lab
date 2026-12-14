@@ -1,0 +1,88 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.13",
+  "_id": "4ki9baIBWb_Q3JFXDASY",
+  "_score": null,
+  "_source": {
+    "syscheck": {
+      "uname_after": "root",
+      "mtime_after": "2026-12-13T04:50:32",
+      "size_after": "47",
+      "gid_after": "0",
+      "mode": "realtime",
+      "path": "/etc/soc-fim-new-test.txt",
+      "sha1_after": "9e045d210aeb67563d99cb96f68849aee9c55f57",
+      "gname_after": "root",
+      "uid_after": "0",
+      "perm_after": "rw-r--r--",
+      "event": "added",
+      "md5_after": "6729d8f33d120ccb917ae9526ad24e00",
+      "sha256_after": "8fc3c799c69cec3c21272d2243cd614e214a296dc2a9019867923f8b690d7524",
+      "inode_after": 401141
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "name": "ubantu",
+      "id": "000"
+    },
+    "manager": {
+      "name": "ubantu"
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 5,
+      "pci_dss": [
+        "11.5"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "File added to the system.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "id": "554",
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ]
+    },
+    "location": "syscheck",
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "id": "1797137432.1426783",
+    "full_log": "File '/etc/soc-fim-new-test.txt' added\nMode: realtime\n",
+    "timestamp": "2026-12-13T04:50:32.285+0000"
+  },
+  "fields": {
+    "syscheck.mtime_after": [
+      "2026-12-13T04:50:32.000Z"
+    ],
+    "timestamp": [
+      "2026-12-13T04:50:32.285Z"
+    ]
+  },
+  "sort": [
+    1797137432285
+  ]
+}

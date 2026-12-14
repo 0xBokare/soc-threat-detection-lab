@@ -1,0 +1,76 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.12",
+  "_id": "zWpaaKIBkhUL4xIi8rQk",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "name": "ubantu",
+      "id": "000"
+    },
+    "manager": {
+      "name": "ubantu"
+    },
+    "data": {
+      "icmp_type": "8",
+      "ip_v": "4",
+      "in_iface": "enp0s3",
+      "src_ip": "10.39.148.140",
+      "event_type": "alert",
+      "alert": {
+        "severity": "3",
+        "signature_id": "1000001",
+        "rev": "1",
+        "gid": "1",
+        "signature": "LOCAL ICMP Echo Request Detected",
+        "action": "allowed"
+      },
+      "flow_id": "1483850831311661.000000",
+      "dest_ip": "10.39.148.1",
+      "proto": "ICMP",
+      "icmp_code": "0",
+      "pkt_src": "wire/pcap",
+      "flow": {
+        "src_ip": "10.39.148.140",
+        "pkts_toserver": "10",
+        "dest_ip": "10.39.148.1",
+        "start": "2026-12-12T03:42:05.083341+0000",
+        "bytes_toclient": "666",
+        "bytes_toserver": "740",
+        "pkts_toclient": "9"
+      },
+      "timestamp": "2026-12-12T03:45:17.260169+0000",
+      "direction": "to_server"
+    },
+    "rule": {
+      "firedtimes": 30,
+      "mail": false,
+      "level": 5,
+      "description": "Suricata Alert - LOCAL ICMP Echo Request Detected. Signature ID: 1000001.",
+      "groups": [
+        "suricata",
+        "suricata_severity3"
+      ],
+      "id": "100005"
+    },
+    "location": "/var/log/suricata/eve.json",
+    "decoder": {
+      "name": "json"
+    },
+    "id": "1797047117.4089705",
+    "timestamp": "2026-12-12T03:45:17.696+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-12T03:45:17.696Z"
+    ],
+    "data.timestamp": [
+      "2026-12-12T03:45:17.260Z"
+    ]
+  },
+  "sort": [
+    1797047117696
+  ]
+}

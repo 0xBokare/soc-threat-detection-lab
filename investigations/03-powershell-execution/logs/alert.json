@@ -1,0 +1,101 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.12",
+  "_id": "CGpnaKIBkhUL4xIigbXr",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "10.39.148.140",
+      "name": "Windows-10-SOC-Endpoint",
+      "id": "004"
+    },
+    "manager": {
+      "name": "ubantu"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "originalFileName": "PowerShell.EXE",
+          "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "product": "Microsoft® Windows® Operating System",
+          "parentProcessGuid": "{05dc264b-c5c1-6b1c-0802-000000001300}",
+          "description": "Windows PowerShell",
+          "logonGuid": "{05dc264b-bb2d-6b1c-0ec3-020000000000}",
+          "parentCommandLine": "\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\"",
+          "processGuid": "{05dc264b-c67b-6b1c-1202-000000001300}",
+          "logonId": "0x2c30e",
+          "parentProcessId": "7380",
+          "processId": "7396",
+          "currentDirectory": "C:\\\\Windows\\\\system32\\\\",
+          "utcTime": "2026-12-12 03:58:51.539",
+          "hashes": "MD5=2E5A8590CF6848968FC23DE3FA1E25F1",
+          "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "company": "Microsoft Corporation",
+          "commandLine": "\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -Command \\\"Write-Output 'SOC_SCENARIO_2_TEST_001'\\\"",
+          "integrityLevel": "High",
+          "fileVersion": "10.0.19041.3996 (WinBuild.160101.0800)",
+          "user": "WINDOWS-10-SOC-\\\\User",
+          "terminalSessionId": "1",
+          "parentUser": "WINDOWS-10-SOC-\\\\User"
+        },
+        "system": {
+          "eventID": "1",
+          "keywords": "0x8000000000000000",
+          "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+          "level": "4",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "opcode": "0",
+          "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-12-12 03:58:51.539\r\nProcessGuid: {05dc264b-c67b-6b1c-1202-000000001300}\r\nProcessId: 7396\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nFileVersion: 10.0.19041.3996 (WinBuild.160101.0800)\r\nDescription: Windows PowerShell\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: PowerShell.EXE\r\nCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Write-Output 'SOC_SCENARIO_2_TEST_001'\"\r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: WINDOWS-10-SOC-\\User\r\nLogonGuid: {05dc264b-bb2d-6b1c-0ec3-020000000000}\r\nLogonId: 0x2C30E\r\nTerminalSessionId: 1\r\nIntegrityLevel: High\r\nHashes: MD5=2E5A8590CF6848968FC23DE3FA1E25F1\r\nParentProcessGuid: {05dc264b-c5c1-6b1c-0802-000000001300}\r\nParentProcessId: 7380\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \r\nParentUser: WINDOWS-10-SOC-\\User\"",
+          "version": "5",
+          "systemTime": "2026-12-12T03:58:51.5933335Z",
+          "eventRecordID": "50",
+          "threadID": "2092",
+          "computer": "Windows-10-SOC-",
+          "task": "1",
+          "processID": "2036",
+          "severityValue": "INFORMATION",
+          "providerName": "Microsoft-Windows-Sysmon"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 4,
+      "description": "Powershell process spawned powershell instance",
+      "groups": [
+        "sysmon",
+        "sysmon_eid1_detections",
+        "windows"
+      ],
+      "mitre": {
+        "technique": [
+          "PowerShell"
+        ],
+        "id": [
+          "T1059.001"
+        ],
+        "tactic": [
+          "Execution"
+        ]
+      },
+      "id": "92027"
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1797047934.4159902",
+    "timestamp": "2026-12-12T03:58:54.428+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-12T03:58:54.428Z"
+    ]
+  },
+  "sort": [
+    1797047934428
+  ]
+}

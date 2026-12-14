@@ -1,0 +1,5 @@
+# Recorded excerpt only. Merge into the existing vars tree.
+# Interface enp0s3 is evidenced by EVE. Full capture settings were not exported.
+vars:
+  address-groups:
+    HOME_NET: "[10.39.148.0/24]"

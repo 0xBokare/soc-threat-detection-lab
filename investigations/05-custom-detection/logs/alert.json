@@ -1,0 +1,67 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.14",
+  "_id": "EZeXcqIB2y65TS45RsHF",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "program_name": "sshd-session",
+      "timestamp": "2026-12-14T03:27:24.366716+00:00"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "name": "ubantu",
+      "id": "000"
+    },
+    "manager": {
+      "name": "ubantu"
+    },
+    "data": {
+      "srcip": "10.39.148.10",
+      "dstuser": "ubantu",
+      "srcport": "57034"
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 10,
+      "description": "SOC CUSTOM: SSH authentication failure from Kali test host.",
+      "groups": [
+        "local",
+        "syslog",
+        "sshd",
+        "custom_ssh_detection",
+        "authentication_failed"
+      ],
+      "mitre": {
+        "technique": [
+          "Brute Force"
+        ],
+        "id": [
+          "T1110"
+        ],
+        "tactic": [
+          "Credential Access"
+        ]
+      },
+      "id": "100200"
+    },
+    "location": "/var/log/auth.log",
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "id": "1797218844.439403",
+    "full_log": "2026-12-14T03:27:24.366716+00:00 ubantu sshd-session[5096]: Failed password for ubantu from 10.39.148.10 port 57034 ssh2",
+    "timestamp": "2026-12-14T03:27:24.776+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-14T03:27:24.776Z"
+    ]
+  },
+  "sort": [
+    1797218844776
+  ]
+}

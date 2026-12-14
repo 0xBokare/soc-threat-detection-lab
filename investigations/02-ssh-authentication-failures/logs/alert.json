@@ -1,0 +1,93 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.12",
+  "_id": "s2qFaKIBkhUL4xIiora9",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "hostname": "ubantu",
+      "program_name": "sshd-session",
+      "timestamp": "Dec 12 04:31:55"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "name": "ubantu",
+      "id": "000"
+    },
+    "manager": {
+      "name": "ubantu"
+    },
+    "data": {
+      "srcip": "10.39.148.10",
+      "dstuser": "ubantu",
+      "srcport": "45044"
+    },
+    "rule": {
+      "mail": false,
+      "level": 5,
+      "hipaa": [
+        "164.312.b"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "sshd: authentication failed.",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "firedtimes": 6,
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      },
+      "id": "5760",
+      "gpg13": [
+        "7.1"
+      ]
+    },
+    "location": "journald",
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "id": "1797049915.4642790",
+    "full_log": "Dec 12 04:31:55 ubantu sshd-session[7207]: Failed password for ubantu from 10.39.148.10 port 45044 ssh2",
+    "timestamp": "2026-12-12T04:31:55.650+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-12T04:31:55.650Z"
+    ]
+  },
+  "sort": [
+    1797049915650
+  ]
+}

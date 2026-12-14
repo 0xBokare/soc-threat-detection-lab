@@ -1,0 +1,4 @@
+<!-- Evidence note only. Original sysconfig.xml unavailable. Do not deploy.
+     Installation output: external policy, 904 bytes, schema 3.30, binary schema 4.91.
+     Service Sysmon64 and driver SysmonDrv started. Event ID 1 verified.
+     Evidence: screenshots/05-troubleshooting/02-sysmon-schema-warning.png -->

@@ -1,0 +1,23 @@
+# Credentials, enrollment material and private exports
+*.key
+*.pem
+*.p12
+*.pfx
+.env*
+client.keys
+authd.pass
+wazuh-install-files*
+wazuh-passwords*
+private/
+raw/
+*.pcap*
+*.log
+*.iso
+*.vdi
+*.vmdk
+*.ova
+*.bak
+*.swp
+__pycache__/
+.DS_Store
+Thumbs.db
