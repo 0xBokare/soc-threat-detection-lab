@@ -1,0 +1,15 @@
+# Example fragments only. Merge into the vendor file once per key.
+vars:
+  address-groups:
+    HOME_NET: "[192.0.2.0/24]"
+af-packet:
+  - interface: enp0s3
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+rule-files:
+  - /etc/suricata/rules/soc-baseline.rules

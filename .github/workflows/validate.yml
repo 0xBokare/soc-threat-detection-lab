@@ -16,6 +16,8 @@ jobs:
           persist-credentials: false
       - name: Check historical evidence and repository structure
         run: python3 -IB validation/check_evidence.py
+      - name: Parse YAML fragments without object construction
+        run: ruby -ryaml -e 'ARGV.each { |path| YAML.safe_load(File.read(path), aliases:false) }' configurations/*/*.yaml
       - name: Check synthetic expectations
         run: node validation/run-fixtures.mjs
       - name: Check Linux script syntax

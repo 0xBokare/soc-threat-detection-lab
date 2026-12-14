@@ -2,7 +2,7 @@
 
 # Threat hunting
 
-Begin with a hypothesis and an absolute time range. Compare the source, manager alert and search result before expanding scope. Keep working notes on the query, host, time zone, input location, unique identities and remaining uncertainty.
+The [five proposed hunts](wazuh-dashboard-queries.md) link each hypothesis to a saved record and a decision. Query execution is **NOT RUN**. Begin with a hypothesis and an absolute time range. Compare the source, manager alert and search result before expanding scope. Keep working notes on the query, host, time zone, input location, unique identities and remaining uncertainty.
 
 | Question | First pivot | Next evidence |
 |---|---|---|

@@ -122,6 +122,7 @@ def navigation(files):
     links = {p: [] for p in pages}
     for md, body in pages.items():
         require(body.count("```") % 2 == 0, f"Unbalanced fence {md}")
+        body = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", body, flags=re.M | re.S)
         for url in re.findall(r"\]\(([^)]+)\)", body):
             parsed = urlsplit(url)
             if parsed.scheme in ("https", "http", "mailto"):
@@ -189,6 +190,12 @@ def cases(docs, links):
 
 
 def baseline(alerts, xml):
+    originals = {
+        "rules/wazuh/local_rules.xml": "b20e89278b15e6c1fd609e9b5f416122b77c75da76e8c9f3aff535c468f4f6ca",
+        "rules/suricata/local.rules": "1901aaa07b6cd976c38bdb6b5033d26889a8cde875cf7a890bd98f3a76c65fad",
+    }
+    for name, expected in originals.items():
+        require(digest(read(ROOT / name).encode()) == expected, f"Historical rule changed {name}")
     net, ssh, ps, fim, custom = (alerts[k] for k in CASES)
     require(net["data"]["alert"]["signature_id"] == "1000001", "Sensor SID")
     require(net["data"]["icmp_type"] == "8" and net["data"]["icmp_code"] == "0", "ICMP")
@@ -214,6 +221,35 @@ def baseline(alerts, xml):
     require("frequency" not in rule.attrib and "timeframe" not in rule.attrib, "Historical rule")
 
 
+def proposals(alerts, xml):
+    """Guard against field name drift and unintended changes to the test contract."""
+    hunts = read(ROOT / "threat-hunting/wazuh-dashboard-queries.md")
+    chunks = re.split(r"^## \d+\. ", hunts, flags=re.M)[1:]
+    require(len(chunks) == len(CASES), "Expected one hunt per baseline case")
+    for key, chunk in zip(CASES, chunks):
+        queries = re.findall(r"```text\n(.*?)\n```", chunk, re.S)
+        names = re.findall(r"\| Expected fields \| (.*?) \|", chunk)
+        require(queries and names, f"Missing hunt details {key}")
+        for name in re.findall(r"`([^`]+)`", names[0]) + re.findall(r"\b([\w.]+):", " ".join(queries)):
+            field(alerts[key], name, f"Hunt {key}")
+    rules = xml["rules/experimental/wazuh.xml"].findall("rule")
+    parents = {rule.get("id"): rule.findtext("if_sid") for rule in rules}
+    require(len(rules) == len(parents) and parents == {
+        "100210": "5760", "100211": "5715", "100212": "61603",
+        "100213": "554", "100214": "550", "100215": "553",
+    }, "Experimental parent or duplicate ID")
+    for rid, previous, threshold, period in (("100210", "5760", "5", "120"),
+                                              ("100211", "100210", "2", "300")):
+        rule = next(r for r in rules if r.get("id") == rid)
+        require(rule.findtext("if_matched_sid") == previous and
+                rule.get("frequency") == threshold and rule.get("timeframe") == period and
+                rule.find("same_srcip") is not None, f"SSH correlation {rid}")
+    sensor = read(ROOT / "rules/experimental/icmp.rules")
+    for token in ("alert icmp any any -> $HOME_NET any", "itype:8;", "icode:0;",
+                  "threshold:type both, track by_src, count 10, seconds 60;", "sid:1000002;"):
+        require(token in sensor, f"Experimental signature / {token}")
+
+
 def main():
     files = inventory()
     hashes = evidence(files)
@@ -221,6 +257,7 @@ def main():
     links = navigation(files)
     alerts = cases(docs, links)
     baseline(alerts, xml)
+    proposals(alerts, xml)
     print(f"PASS | {hashes} evidence hashes | {len(alerts)} cases | "
           f"{len(docs)} JSON | {len(xml)} XML documents | {len(links)} pages | "
           f"{sum(map(len, links.values()))} relative links")
