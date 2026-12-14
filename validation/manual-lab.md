@@ -11,6 +11,8 @@
 3. Use **PASS** only for an executed check with matching retained evidence. Use **FAIL** for an observed mismatch, **NOT RUN** for pending work, **BLOCKED** for an unmet prerequisite and **EVIDENCE UNAVAILABLE** for a missing historic artifact. Keep engine results separate from delivery results.
 4. For delivery, verify the source event, manager record in `/var/ossec/logs/alerts/alerts.json` and full indexed JSON in `wazuh-alerts-*`. Capture the absolute time range, agent, filters and document detail. For a negative control retain proof that input arrived, an unfiltered baseline and a scoped zero-result search after normal ingestion catches up. A silent collector cannot pass a negative control.
 
+Copy [the seven blank native records](native-tests.json) outside the checkout before testing. The source SHA-256 covers the checked-in rule file. Record the actual engine version and hash the effective configuration separately. For multiple files, hash a sorted inventory of their digests and preserve the inventory with the run. For each positive and control record UTC, actual selection, relevant fields, test status and private evidence paths. Use separate copies if outcomes differ. Keep absent observations null. A competing winner or a missing input is a reason to investigate.
+
 ## SSH without login attempts
 
 **Source policy.** Start a fresh `sudo /var/ossec/bin/wazuh-logtest` with the archived rule installed on the clone. Paste just the raw message returned by the following command from the project root.
@@ -21,11 +23,20 @@ jq -r '._source.full_log' investigations/05-custom-detection/logs/alert.json
 
 Expect a decoded `srcip` of `10.39.148.10` and a target of 100200 at level 10. In a fresh session replace only that address in the pasted copy with `192.0.2.44`. Expect no 100200. Keep the decoder, all available parent information and final selection. If the installed hierarchy selects 5760 instead, record the discrepancy and preserve the original.
 
-**Correlation.** The [six input lines](fixtures/ssh-logtest.txt) are entirely synthetic text for logtest. They represent no real login. With the experimental SSH pair loaded, submit the first five lines individually within 120 seconds in one session, then the last within 300 seconds. Check 5760 on early lines, target 100210 at the fifth failure and 100211 on the 5715 success. Record input order and actual elapsed time. Pasted timestamps alone may not control correlation clocks.
+**Correlation.** The [six input lines](fixtures/ssh-logtest.txt) are entirely synthetic text for logtest. They represent no real login. With the experimental SSH pair loaded, submit the first five lines individually within 120 seconds in one session, then the last within 300 seconds. Check 5760 on early lines, target 100210 at the fifth failure and 100211 on the 5715 success. Record input order, agent identity and actual elapsed time. Pasted timestamps alone may not control correlation clocks.
 
-Repeat in fresh sessions with only four failures, with a different final success address and with the success delayed more than 300 seconds after the cluster. Expect no 100211 in each. Capture whether another rule takes precedence, when counters reset and whether agent and source match. For a delivery test use approved retained SSH input on a dedicated disposable log source with the same decoder and a documented test location. Do not append to system authentication logs. If no such replay facility exists, mark delivery **BLOCKED**.
+Repeat in fresh sessions with only four failures, with a different final success address and with the success delayed more than 300 seconds after the cluster. Expect no 100211 in each. Keep the session open for a second cluster, then replay in a fresh session. Compare the first matching row and subsequent suppression or reset. Capture whether another rule takes precedence and whether agent and source match. Do not assume a restart based on pasted timestamps. For a delivery test use approved retained SSH input on a dedicated disposable log source with the same decoder and a documented test location. Do not append to system authentication logs. If no such replay facility exists, mark delivery **BLOCKED**.
 
 **Historical reconciliation.** Export all six 5760 documents from December 12 and both 100200 documents from December 14 if still retained. Use the [original windows](../threat-hunting/wazuh-dashboard-queries.md). For each export record `_index`, `_id`, Wazuh `id`, `location`, `full_log`, UTC source time, host, PID, source address, port, account and outcome. Compare with original journal and file records. Preserve both rows and document conflicts. Equal timestamps or matching keys alone do not resolve identity. Replays cannot recover absent originals.
+
+Compare one search window at a time in a private directory. The [read-only utility](reconcile_ssh.py) accepts individual Wazuh JSON documents, lists, JSON Lines or OpenSearch hits. Supply the year and offset only when verified for yearless syslog timestamps.
+
+```sh
+python3 -IB validation/reconcile_ssh.py --syslog-year 2026 --syslog-offset +0000 /private/dec12.json
+python3 -IB validation/reconcile_ssh.py /private/dec14.json
+```
+
+Row numbers follow file and export order. A candidate shares original time, reporter, message host, PID, IP, port, account, outcome and message body. Inspect source locations and exact-line equality separately. Conflicting identities are distinct. Unsupported messages, repeated document IDs and unresolved time precision require manual review. No classification removes evidence. A single export provides no comparison. The two archived sets remain unresolved.
 
 ## ICMP sensor and delivery
 
@@ -46,7 +57,7 @@ sudo suricata -c /etc/suricata/suricata.yaml -r echo.pcap -S "$REPO/rules/experi
 sudo jq -c 'select(.event_type=="alert") | [.timestamp,.src_ip,.dest_ip,.icmp_type,.alert.signature_id]' baseline/eve.json candidate/eve.json
 ```
 
-Expect 1000001 on requests only and a single 1000002 at the tenth qualifying request within 60 seconds. For a short-count control, repeat with nine requests and a fresh capture and replay directory. Expect no 1000002. If the live sensor is also enabled, compare its separate EVE rows with manager and indexer exports. Search by sensor SID. The new manager rule ID may differ because the historical 100005 XML is unavailable.
+Expect 1000001 on requests only and a single 1000002 at the tenth qualifying request within 60 seconds. For a short-count control, repeat with nine requests and a fresh capture and replay directory. Expect no 1000002. For a boundary check, use only captures with verified packet times. Compare a tenth eligible packet exactly 60 seconds after the first with one just beyond 60 seconds in a separate replay. Expect the former to qualify and the latter to begin a new bucket. If no precise capture exists, keep the boundary test NOT RUN. If the live sensor is also enabled, compare its separate EVE rows with manager and indexer exports. Search by sensor SID. The new manager rule ID may differ because the historical 100005 XML is unavailable.
 
 ## Windows process lineage
 

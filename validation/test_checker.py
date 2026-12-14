@@ -54,6 +54,22 @@ class CheckerTests(unittest.TestCase):
                     self.assertRaises(ValueError):
                 check.navigation({check.ROOT / "README.md"})
 
+    def test_publication_guard(self):
+        for name in ("client.keys", "wazuh-passwords.txt", "test.pcap"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                check.publication_guard({check.ROOT / name})
+        secret = b"ghp_" + b"x" * 36
+        with patch.object(Path, "read_bytes", return_value=secret), self.assertRaises(ValueError) as exc:
+            check.publication_guard({check.ROOT / "test.txt"})
+        self.assertNotIn(secret.decode(), str(exc.exception))
+
+    def test_native_templates_cannot_promote_an_unexecuted_test(self):
+        docs, xml = check.parse_files(self.files)
+        row = docs[check.ROOT / "validation/native-tests.json"]["records"][0]
+        row["status"] = "PASS"
+        with self.assertRaisesRegex(ValueError, "blank template"):
+            check.native_templates(docs, xml)
+
     def test_malformed_inputs(self):
         for name, contents in (("invalid.xml", "<a>"), ("invalid.json", "{"),
                                ("duplicate.json", '{"id":1,"id":2}')):

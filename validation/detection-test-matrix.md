@@ -22,6 +22,7 @@ For the historical rows, PASS requires a recorded positive event with the expect
 |---|---|---|
 | Historical integrity | Published CSV, file hashes, saved fields, case sections and local navigation | PASS |
 | Offline model | 43 named synthetic expectations executed in JavaScript, including a Node run in GitHub Actions | PASS |
+| Regression and mutation checks | 18 boundary and isolation checks, 26 changed conditions detected and four invalid or unsupported inputs rejected | PASS |
 | Native detection engines | Wazuh analysis, logtest, Sysmon policy acceptance and Suricata rule and PCAP checks | NOT RUN |
 | Fresh end-to-end delivery | Lab source → collector → manager → searchable document for each control | NOT RUN |
 | Historical reconstruction | Other five 5760 exports, second 100200 export, local 100005 and 100503 XML, original Sysmon policy | EVIDENCE UNAVAILABLE |
@@ -40,11 +41,19 @@ For the historical rows, PASS requires a recorded positive event with the expect
 | F1–F8 | Exact monitored paths select different addition, modification and deletion branches. Backup filenames miss. | PASS |
 | R1–R8 | Count qualifying requests by source. Check under-threshold, timing, split-source, type, code, scope and suppression. | PASS |
 
-All inputs here are synthetic. Sequence tuples contain elapsed seconds, source address and assumed parent ID for one reporting host. Rate inputs use elapsed seconds and an explicit final sender. `home` indicates destination membership. No packets are sent. A fixture's `expect` lists only target decisions. D1–D4 are triage labels, never permission to delete records. Model time windows and simplified state do not reproduce decoder selection, live clocks, native correlation resets or packet parsing.
+All inputs here are synthetic. Sequence tuples contain elapsed seconds, source address, assumed parent ID and optionally a reporting agent. The original tuples default to one agent. Rate inputs use elapsed seconds and an explicit final sender. `home` indicates destination membership. No packets are sent. A fixture's `expect` lists only target decisions. D1–D4 are triage labels, never permission to delete records. Model time windows and simplified state do not reproduce decoder selection, live clocks, native correlation resets or packet parsing.
+
+### Model boundary
+
+The [model](detection-model.mjs) reads both SSH rules' parents, historical SIDs, source constraints, frequencies and windows. A synthetic match needs the current parent and at least frequency minus one earlier qualifying records. Agent histories stay separate. Every evaluation starts empty and reports the first qualifying sequence per rule and key. Repeated failures can count more than once. Overlapping clusters, session resets, consumed matches and winning child rules need [native tests](manual-lab.md). [Wazuh history implementation](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/eventinfo.c)
+
+The process and file branches consume the XML parent and field patterns. Event 1 → 61603 and added/modified/deleted → 554/550/553 are fixed upstream assumptions. JavaScript supports the expressions used here, with no general PCRE2 compatibility claim. For ICMP, the home-network flag comes from the fixture. The rate check accepts only `type both` with `by_src`. The [Suricata 8.0.6 implementation](https://github.com/OISF/suricata/blob/suricata-8.0.6/src/detect-engine-threshold.c) includes the end instant. A later packet starts the next bucket.
+
+The runner changes one condition at a time in memory. Each supported mutation must change its designated fixture result. A parser error cannot count as detection of that mutation. The [SSH export tool](reconcile_ssh.py) separately checks source timestamps and original messages. D1–D4 alone cannot establish duplicate ingestion.
 
 ## Reproduce the offline checks
 
-From the repository root use Python 3.9+ and a maintained Node.js release. The Python and JavaScript checks use standard libraries. The [validator regression tests](test_checker.py) supply invalid inputs in memory.
+From the repository root use Python 3.9+ and a maintained Node.js release. The Python and JavaScript checks use standard libraries. The [validator tests](test_checker.py) supply invalid inputs in memory. [SSH reconciliation tests](test_reconcile_ssh.py) cover synthetic comparisons and the two single-export limitations.
 
 ```sh
 python3 -IB validation/check_evidence.py
@@ -53,6 +62,6 @@ node validation/run-fixtures.mjs
 bash -n scripts/health-linux.sh
 ```
 
-The [workflow](../.github/workflows/validate.yml) runs with read-only repository permissions. The checker parses JSON and XML, recognizes two comment-only historical notes, checks the CSV against the evidence folders, and verifies pinned historical rules and the normalized manifest digest. It follows the repository's inline Markdown links and plain headings. It does not verify external URLs or evaluate the proposed DQL.
+The [workflow](../.github/workflows/validate.yml) runs with read-only repository permissions. The checker parses JSON and XML, recognizes two comment-only historical notes, checks the CSV against the evidence folders, and verifies pinned historical rules and the normalized manifest digest. It follows the repository's inline Markdown links and plain headings. The publication check flags high-confidence key and token formats and private export filenames. It cannot detect every secret or inspect screenshot pixels. External URLs and DQL execution remain outside CI.
 
 For the next run, follow the [manual guide](manual-lab.md). Record **FAIL** on a mismatch and **BLOCKED** for a missing prerequisite. Preserve negative results. Count the December 14 pair as one exercise. The sample cannot support an accuracy, recall, false positive rate or response time estimate.

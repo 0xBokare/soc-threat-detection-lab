@@ -6,5 +6,13 @@
       <Image condition="end with">\powershell.exe</Image>
       <Image condition="end with">\pwsh.exe</Image>
     </ProcessCreate>
+    <!-- Proposed lab pivots only. Both require the matching channel subscription. -->
+    <NetworkConnect onmatch="include">
+      <Image condition="end with">\powershell.exe</Image>
+      <Image condition="end with">\pwsh.exe</Image>
+    </NetworkConnect>
+    <FileCreate onmatch="include">
+      <TargetFilename condition="begin with">C:\SOC-Lab\</TargetFilename>
+    </FileCreate>
   </EventFiltering>
 </Sysmon>

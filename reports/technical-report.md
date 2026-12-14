@@ -4,6 +4,12 @@
 
 > **Report status** — This Markdown report is current. The [15-page PDF](final-project-report.pdf) is historical and **requires manual revision**. No editable report source or build process was included. Revise page 1 to treat input overlap as one hypothesis, page 5 to remove the implied timing guarantee and page 6 to avoid assigning both records to one source event. Add separate offline, native and live validation results before reissuing it.
 
+## Build the current report
+
+Download **soc-lab-report** from a successful [validation run](https://github.com/0xBokare/soc-threat-detection-lab/actions/workflows/validate.yml) within 14 days. The two-page summary uses the five decisions below, saved timestamps and rule IDs, current offline checks and the [native record templates](../validation/native-tests.json). Only reviewed native evidence should change the published status. The archived PDF stays untouched.
+
+To regenerate locally with Python 3.9+ and Node.js, run `python3 -IB reports/build_report.py > report.html` from the repository root. Open the standalone HTML and print to A4 with browser headers off. The [generator](build_report.py) stops if an offline check fails. [CI](../.github/workflows/validate.yml) compares two HTML builds and checks the rendered PDF page count. Browser versions, fonts and PDF metadata can change PDF bytes.
+
 ## Scope and method
 
 Kali hosted the Windows and Ubuntu guests in VirtualBox. Ubuntu combined the manager, indexer, dashboard and network sensor. Compare alert timestamps in UTC with browser timestamps in IST. This review uses 30 case screenshots, 22 setup screenshots and five selected alert documents. See the [evidence manifest](../validation/evidence-manifest.csv).

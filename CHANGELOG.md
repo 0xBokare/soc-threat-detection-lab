@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-14 · Detection validation
+
+Reviewed [main at 6687e95](https://github.com/0xBokare/soc-threat-detection-lab/commit/6687e95c8adec3d661222551094bd1d44af318c9). The fixture runner assumed a single agent, ignored the success rule's frequency and history, and expired the ICMP threshold at the exact boundary. The [revised model and tests](validation/detection-test-matrix.md#model-boundary) retain the original 43 fixtures. The [SSH comparison tool](validation/reconcile_ssh.py) keeps the historic sets unresolved.
+
+Added [blank native records](validation/native-tests.json) and a [repeatable report build](reports/technical-report.md#build-the-current-report). [Windows pivots](docs/10-sysmon-installation.md#proposed-windows-pivots) and the [file-change tabletop](playbooks/unauthorized-file-modification.md) remain proposals.
+
 ## 2026-12-14 · SOC analyst portfolio review
 
 ### Added
