@@ -45,6 +45,8 @@ Kali Linux hosted two VirtualBox guests. Ubuntu ran Wazuh and Suricata. Windows 
 
 ## Validation
 
+[Pre-upgrade audit](reports/repository-audit.md)
+
 **All five controlled tests produced the expected alerts.** Each case includes one saved alert, a timeline and a decision. The tests covered one Windows endpoint and the Ubuntu manager. I did not measure a false positive rate or test the playbooks in a live incident.
 
 - [Test results and supporting evidence](validation/detection-test-matrix.md) · [Open detection gaps](validation/detection-gaps.md)
