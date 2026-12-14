@@ -97,5 +97,11 @@ for (const test of tests) {
     failures.push({ id: test.id, expected: test.expect, actual });
   }
 }
+// Keep a green run from silently losing a documented control.
+for (const [prefix, last] of Object.entries({ S: 3, D: 4, A: 10, P: 6, F: 8, I: 4, R: 8 })) {
+  for (let i = 1; i <= last; i++) {
+    if (!seen.has(prefix + i)) throw Error("Missing fixture " + prefix + i);
+  }
+}
 if (!seen.size || failures.length) throw Error("FAIL | " + JSON.stringify(failures));
 console.log("PASS | " + seen.size + " synthetic expectations | no native engine");

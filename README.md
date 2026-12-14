@@ -1,30 +1,66 @@
 # SOC Threat Detection Lab
 
-**5 investigations** · **4 data sources** · **2 custom rules** · December 6–14, 2026
+![Wazuh 4.14.11](https://img.shields.io/badge/Wazuh-4.14.11-1769AA) ![Suricata 8.0.6](https://img.shields.io/badge/Suricata-8.0.6-B84A16) ![Sysmon Event 1](https://img.shields.io/badge/Sysmon-Event%201-31546A)
 
-I built this security operations center (SOC) lab to follow Windows and Linux events from the source log to an analyst’s decision. **Wazuh** collected network alerts from **Suricata**, Windows process events from **Sysmon**, SSH authentication logs and file integrity events.
+I built a SOC lab to trace alerts from the original event to an L1 triage decision. In five authorized exercises, I correlated network, authentication, process and file activity, checked the evidence and documented when to escalate.
 
-**[SSH walkthrough](demo/README.md)** · [Executive summary](reports/executive-summary.md) · [Technical report](reports/technical-report.md) · [Project report (PDF, 15 pages)](reports/final-project-report.pdf)
+**[Start with the SSH walkthrough](demo/README.md)** · [Five cases](#investigations) · [L1 tickets](investigations/README.md#l1-tickets) · [Executive summary](reports/executive-summary.md) · [Technical report](reports/technical-report.md)
 
-**Project index** · [Investigations](#investigations) · [Lab guide](#lab-guide) · [Analyst resources](#analyst-resources) · [Validation](#validation) · [Architecture](#architecture)
+**5 saved alerts** · **52 screenshots** · **2 preserved custom rules** · **1 enrolled endpoint** · December 6–14, 2026
+
+## Architecture
+
+![Sysmon, Suricata, SSH and file events flow through Wazuh on Ubuntu to the analyst on Kali.](architecture/soc-architecture.png)
+
+| Recorded system | Lab address | Role |
+|---|---|---|
+| Kali Linux | `10.39.148.10` | Physical VirtualBox host, analyst workstation and SSH client |
+| Ubuntu Server 26.10 | `10.39.148.1` | Manager `000`, indexer, dashboard, Filebeat and Suricata |
+| Windows 10 Home | `10.39.148.140` | Enrolled agent `004` and Sysmon |
+
+The original guests used bridged networking. For a new build, use [isolated, maintained guests](configurations/examples/README.md). [Inventory and versions](docs/01-project-overview.md#lab-inventory) · [Topology](architecture/network-topology.png) · [Triage workflow](architecture/detection-workflow.png)
 
 ## Investigations
 
-> **How many login attempts do six alerts represent?** A filter hid the Ubuntu events in my first search. After I cleared it, Wazuh showed six records. I could verify one against the journal. The other five require their original messages to count distinct attempts.
+| Investigation | Finding | Evidence |
+|---|---|---|
+| [001 · ICMP traffic](investigations/01-network-icmp-detection/README.md) | SID 1000001 identified an echo request. The wider search also returned unrelated stream alerts. | [Ticket](incident-tickets/SOC-001.md) · [JSON](investigations/01-network-icmp-detection/logs/alert.json) · [Screen](investigations/01-network-icmp-detection/evidence/05-sid-1000001.png) |
+| [002 · SSH failures](investigations/02-ssh-authentication-failures/README.md) | Clearing a Windows filter revealed six Ubuntu documents. One export matches a journal entry. | [Ticket](incident-tickets/SOC-002.md) · [JSON](investigations/02-ssh-authentication-failures/logs/alert.json) · [Screen](investigations/02-ssh-authentication-failures/evidence/06-six-results.png) |
+| [003 · PowerShell](investigations/03-powershell-execution/README.md) | Sysmon linked parent PID 7380 to child 7396 and a benign test marker. | [Ticket](incident-tickets/SOC-003.md) · [JSON](investigations/03-powershell-execution/logs/alert.json) · [Screen](investigations/03-powershell-execution/evidence/03-event-1.png) |
+| [004 · File integrity](investigations/04-file-integrity-monitoring/README.md) | The SHA-256 of a 47-byte marker matched the recorded addition under `/etc`. | [Ticket](incident-tickets/SOC-004.md) · [JSON](investigations/04-file-integrity-monitoring/logs/alert.json) · [Screen](investigations/04-file-integrity-monitoring/evidence/09-file-details.png) |
+| [005 · Custom SSH rule](investigations/05-custom-detection/README.md) | Two level-10 alerts appeared 80 ms apart. The second source remains unverified. | [Ticket](incident-tickets/SOC-005.md) · [JSON](investigations/05-custom-detection/logs/alert.json) · [Screen](investigations/05-custom-detection/evidence/02-paired-alerts.png) |
 
-| Investigation | Finding and screenshot |
+**Analyst skills** · DQL filtering, UTC timeline reconstruction, process lineage, SHA-256 verification, rule review and escalation decisions.
+
+[<img src="investigations/01-network-icmp-detection/evidence/03-hunting-baseline.png" alt="Wazuh Threat Hunting overview with the Ubuntu manager filter" width="560">](investigations/01-network-icmp-detection/evidence/03-hunting-baseline.png)
+
+*Wazuh Threat Hunting before the ICMP review. The dashboard totals cover the selected time window across the lab.*
+
+## Detection engineering
+
+One reporting-host filter hid Ubuntu SSH events. Clearing it restored visibility. Counting distinct attempts still requires the original messages. For the network case, filtering on the Suricata SID separated echo requests from other alerts under Wazuh 100005.
+
+- [Historical rules](rules/README.md) — Wazuh 100200 checks a specific source on one failure. Suricata 1000001 checks ICMP type 8 toward HOME_NET.
+- [Seven experimental rules](rules/experimental/README.md) — SSH correlation, Office-to-PowerShell execution, sensitive file changes and ICMP volume. Native testing remains open.
+- [MITRE ATT&CK](reports/mitre-attack-mapping.md) — T1059.001 describes the interpreter. T1110 and T1110.001 provide SSH context. The ping and marker file remain unmapped.
+
+## Validation
+
+| Check | Result |
 |---|---|
-| [001 · ICMP traffic](investigations/01-network-icmp-detection/README.md) | [Suricata signature 1000001](investigations/01-network-icmp-detection/evidence/05-sid-1000001.png) identified an echo request from Windows to Ubuntu. |
-| [002 · SSH failures](investigations/02-ssh-authentication-failures/README.md) | Removing a Windows agent filter revealed [six Ubuntu alerts](investigations/02-ssh-authentication-failures/evidence/06-six-results.png). |
-| [003 · PowerShell](investigations/03-powershell-execution/README.md) | [Sysmon Event ID 1](investigations/03-powershell-execution/evidence/03-event-1.png) linked a PowerShell child process to the test marker. |
-| [004 · File integrity](investigations/04-file-integrity-monitoring/README.md) | Wazuh detected a [new file in `/etc`](investigations/04-file-integrity-monitoring/evidence/09-file-details.png). Its SHA-256 hash matched the test content. |
-| [005 · Custom SSH rule](investigations/05-custom-detection/README.md) | Rule 100200 generated [two level-10 alerts](investigations/05-custom-detection/evidence/02-paired-alerts.png) 80 ms apart for the Kali address. |
+| Five historical positive cases and 57 published evidence hashes | PASS |
+| 43 synthetic expectations in the offline model | PASS |
+| Fresh native engine and live delivery tests | NOT RUN |
+| Original 100005 and 100503 XML, Sysmon policy and complete SSH exports | EVIDENCE UNAVAILABLE |
 
-[Rule IDs and JSON alerts](investigations/README.md) · [MITRE ATT&CK mapping](reports/mitre-attack-mapping.md)
+```sh
+python3 -IB validation/check_evidence.py
+node validation/run-fixtures.mjs
+```
+
+[Test matrix](validation/detection-test-matrix.md) · [Open gaps](validation/detection-gaps.md) · [Manual lab checks](validation/manual-lab.md) · [Setup screenshots](screenshots/README.md) · [Manifest](validation/evidence-manifest.csv) · [CI](.github/workflows/validate.yml)
 
 ## Lab guide
-
-Kali Linux hosted two VirtualBox guests. Ubuntu ran Wazuh and Suricata. Windows ran Sysmon and the Wazuh agent. For a rebuild, start with chapter 02.
 
 | Stage | Chapters |
 |---|---|
@@ -43,27 +79,14 @@ Kali Linux hosted two VirtualBox guests. Ubuntu ran Wazuh and Suricata. Windows 
 | Response playbooks | [SSH](playbooks/ssh-brute-force-response.md) · [Network activity](playbooks/suspicious-network-activity.md) · [PowerShell](playbooks/suspicious-powershell-response.md) · [File changes](playbooks/unauthorized-file-modification.md) |
 | Configuration | [Manager excerpt](configurations/wazuh/manager-ossec.conf) · [Suricata excerpt](configurations/suricata/suricata.yaml) · [Agent notes](configurations/wazuh/windows-agent-ossec.conf) · [Sysmon notes](configurations/sysmon/sysmon-config.xml) |
 
-## Validation
+[Case register](investigations/README.md) · [Audit](reports/repository-audit.md) · [Security and redaction](SECURITY.md) · [Changelog](CHANGELOG.md) · [Archived PDF · manual update required](reports/final-project-report.pdf)
 
-[Pre-upgrade audit](reports/repository-audit.md)
+## Demo video
 
-**All five controlled tests produced the expected alerts.** Each case includes one saved alert, a timeline and a decision. The tests covered one Windows endpoint and the Ubuntu manager. I did not measure a false positive rate or test the playbooks in a live incident.
+No video is published. The [illustrated walkthrough](demo/README.md) follows the missing SSH results from the dashboard to a verified journal record.
 
-- [Test results and supporting evidence](validation/detection-test-matrix.md) · [Open detection gaps](validation/detection-gaps.md)
-- [Setup screenshots](screenshots/README.md) · [Evidence manifest (CSV)](validation/evidence-manifest.csv)
+## Author and references
 
-Run the [offline checker](validation/check_evidence.py) from the repository root with Python 3.9 or later to verify 57 evidence hashes, five saved alerts and the documentation links.
+**Balaji Subhash Bokare** · [GitHub](https://github.com/0xBokare) · [LinkedIn](https://www.linkedin.com/in/0xBokare/) · [MIT License](LICENSE)
 
-```sh
-python3 validation/check_evidence.py
-```
-
-## Architecture
-
-[Network topology](architecture/network-topology.png) · [Detection workflow](architecture/detection-workflow.png) · [Software versions and host details](docs/01-project-overview.md#lab-inventory)
-
-![Windows Sysmon, Suricata, SSH and file events flow through Wazuh on Ubuntu to the analyst on Kali.](architecture/soc-architecture.png)
-
----
-
-**Balaji Subhash Bokare** · [GitHub](https://github.com/0xBokare) · [LinkedIn](https://www.linkedin.com/in/0xBokare/) · [MIT License](LICENSE) · [Back to top](#soc-threat-detection-lab)
+[Versioned detection references](rules/experimental/README.md#versioned-references) · [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [MITRE ATT&CK](https://attack.mitre.org/) · [Back to top](#soc-threat-detection-lab)

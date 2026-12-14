@@ -123,7 +123,9 @@ def navigation(files):
     for md, body in pages.items():
         require(body.count("```") % 2 == 0, f"Unbalanced fence {md}")
         body = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", body, flags=re.M | re.S)
-        for url in re.findall(r"\]\(([^)]+)\)", body):
+        targets = re.findall(r"\]\(([^)]+)\)", body)
+        targets += re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', body)
+        for url in targets:
             parsed = urlsplit(url)
             if parsed.scheme in ("https", "http", "mailto"):
                 continue
@@ -177,6 +179,14 @@ def cases(docs, links):
         if key in CASES:
             require(src["rule"]["id"] == CASES[key], path)
         alerts[key] = src
+        if key in CASES:
+            ticket = ROOT / f"incident-tickets/SOC-0{key}.md"
+            require(ticket in links[page] and path in links[ticket], ticket)
+            triage = read(ticket)
+            for token in (doc["_id"], doc["fields"]["timestamp"][0],
+                          f'Wazuh {src["rule"]["id"]} · level {src["rule"]["level"]}',
+                          "Analyst priority", "Escalation criteria", "Outstanding questions"):
+                require(token in triage, (ticket, token))
         body = read(page)
         parts = re.split(r"^## (\d+\. .+)$", body, flags=re.M)
         require(parts[1::2] == [f"{i}. {s}" for i, s in enumerate(SECTIONS, 1)], page)

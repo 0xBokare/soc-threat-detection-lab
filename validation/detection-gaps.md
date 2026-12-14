@@ -1,15 +1,19 @@
-[Project index](../README.md#validation)
+[Test matrix](detection-test-matrix.md) · [Manual lab guide](manual-lab.md) · [Evidence audit](../reports/repository-audit.md)
 
 # Detection gaps
 
-| Source | Evidence gap | Next validation |
+## Recovery priorities
+
+| Priority | Missing evidence or test | Decision it would change |
 |---|---|---|
-| ICMP | No one-to-one packet attribution or evidence of other switched traffic. | Compare an authorized saved request and reply against the sensor rule. Only type 8 should match. |
-| SSH | The six documents lack a complete source-by-source export. | Group archived records by host, original time, PID, account, source and port. Preserve conflicting rows. |
-| PowerShell | The earlier 100503 logic is missing. | Export the local rules and compare a benign child with a different parent. Confirm 92027 selection. |
-| FIM | Only addition was demonstrated. | In a disposable directory observe separate changes and deletion. Capture action and actor evidence independently. |
-| Custom rule | The different-source control and second location are missing. | Run offline controls. Export both records and compare original messages before counting. |
+| 1 · SSH counts | Full six-document export from December 12 and both December 14 records, with file and journal originals | Whether rows can be linked to the same rejection and whether frequency rules overcount |
+| 2 · Parent selection | Wazuh test output for the saved message and a changed-source control, before and after loading candidate rules | Whether 5716, 5760, 100200 or another rule wins on the installed version |
+| 3 · Missing definitions | Original 100005 and 100503 XML, agent configuration and Sysmon policy, if retained | Whether historical conditions or exclusions can be reproduced exactly |
+| 4 · Network | Request and reply capture, sensor rule list, native replay, complete EVE and index results | Which packets matched and whether threshold behavior agrees with the design |
+| 5 · Windows | Event 1 exports with different direct parents, process GUIDs and local selection evidence | Whether ancestry is preserved and competing rules suppress a candidate |
+| 6 · Files | Separate added, modified and deleted events, backup-path controls and writer telemetry | Whether all branches fire and whether the actor can be identified |
+| 7 · Operations | Before and after health checks, validated rollback and retained benign baseline | Whether the pipeline survives a policy change and what normal volume looks like |
 
-Prioritize the SSH source overlap before adding thresholds. The archived tests do not measure recall, specificity, production volume, detection latency or response effectiveness.
+Missing historical artifacts are **EVIDENCE UNAVAILABLE**. New native and delivery checks are **NOT RUN**. New tests cannot restore historical provenance. The existing marker, echo request and rejection establish visibility for specific events. No incident-response action or performance measurement follows from those samples.
 
-[Review test results](detection-test-matrix.md) · [Compare SSH records](../demo/README.md) · [Read the improvement plan](../docs/15-limitations-and-improvements.md)
+[SSH walkthrough](../demo/README.md) · [Improvement plan](../docs/15-limitations-and-improvements.md)

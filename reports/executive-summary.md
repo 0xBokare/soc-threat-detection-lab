@@ -18,4 +18,8 @@ All five authorized tests produced searchable alerts. The clearest operational f
 
 One Windows endpoint and one Ubuntu monitoring server were observed. The analyst used Kali. The positive checks establish selected telemetry paths. They cannot quantify detection accuracy, business impact or containment effectiveness.
 
-[Technical report](technical-report.md) · [Validation matrix](../validation/detection-test-matrix.md) · [PDF report](final-project-report.pdf)
+## Engineering follow-up
+
+Five [L1 tickets](../investigations/README.md#l1-tickets) explain the closure decisions. Seven experimental rules address correlation, process ancestry, file changes and network volume. The offline model met 43 synthetic expectations. Engine and delivery tests remain open. Resolve the SSH source question before relying on thresholds.
+
+[Technical report](technical-report.md) · [Validation matrix](../validation/detection-test-matrix.md) · [Archived PDF · manual update required](final-project-report.pdf)
