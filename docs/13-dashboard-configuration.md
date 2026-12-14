@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](12-detection-engineering.md) · [Next](14-troubleshooting.md)
+[Lab guide](../README.md#lab-guide) · [Previous](12-detection-engineering.md) · [Next](14-troubleshooting.md)
 
 # 13 · Dashboard configuration
 
@@ -27,4 +27,4 @@ If the local manager contains a matching alert but this search is empty, use the
 
 ---
 
-[Home](../README.md) · [Previous](12-detection-engineering.md) · [Next](14-troubleshooting.md)
+[Lab guide](../README.md#lab-guide) · [Previous](12-detection-engineering.md) · [Next](14-troubleshooting.md)

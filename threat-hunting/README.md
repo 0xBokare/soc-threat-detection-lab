@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources)
+
 # Threat hunting
 
 Begin with a hypothesis and an absolute time range. Compare the source, manager alert and search result before expanding scope. Keep working notes on the query, host, time zone, input location, unique identities and remaining uncertainty.

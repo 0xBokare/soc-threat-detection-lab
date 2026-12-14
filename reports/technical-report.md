@@ -1,3 +1,5 @@
+[Project index](../README.md)
+
 # Technical report · 6–14 December 2026
 
 ## Scope and method

@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](10-sysmon-installation.md) · [Next](12-detection-engineering.md)
+[Lab guide](../README.md#lab-guide) · [Previous](10-sysmon-installation.md) · [Next](12-detection-engineering.md)
 
 # 11 · Log source integration
 
@@ -63,4 +63,4 @@ The [manager extract](../configurations/wazuh/manager-ossec.conf) includes both 
 
 ---
 
-[Home](../README.md) · [Previous](10-sysmon-installation.md) · [Next](12-detection-engineering.md)
+[Lab guide](../README.md#lab-guide) · [Previous](10-sysmon-installation.md) · [Next](12-detection-engineering.md)

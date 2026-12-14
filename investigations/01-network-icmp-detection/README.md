@@ -1,6 +1,8 @@
-[Case register](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/suspicious-network-activity.md)
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/suspicious-network-activity.md)
 
 # Investigation 001 — ICMP network detection
+
+[Triage](#8-alert-triage) · [Timeline](#10-incident-timeline) · [Rule analysis](#12-detection-rule-analysis) · [Response](#16-recommended-incident-response) · [Conclusion](#19-final-investigation-conclusion)
 
 ## 1. Executive Summary
 
@@ -187,3 +189,7 @@ The sensor and SIEM preserved the expected request fields. Close as a successful
 ## 20. References
 
 [Case JSON](logs/alert.json) · [Validation matrix](../../validation/detection-test-matrix.md) · [Technical reference](https://attack.mitre.org/techniques/T1018/)
+
+---
+
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Next case](../02-ssh-authentication-failures/README.md)

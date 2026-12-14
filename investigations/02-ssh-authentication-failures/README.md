@@ -1,6 +1,8 @@
-[Case register](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
 
 # Investigation 002 — SSH authentication failures
+
+[Triage](#8-alert-triage) · [Timeline](#10-incident-timeline) · [Rule analysis](#12-detection-rule-analysis) · [Response](#16-recommended-incident-response) · [Conclusion](#19-final-investigation-conclusion)
 
 ## 1. Executive Summary
 
@@ -181,3 +183,7 @@ The journal and Wazuh agree on the selected rejection. Close the exercise and re
 ## 20. References
 
 [Case JSON](logs/alert.json) · [Validation matrix](../../validation/detection-test-matrix.md) · [Technical reference](https://attack.mitre.org/techniques/T1110/001/)
+
+---
+
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Previous case](../01-network-icmp-detection/README.md) · [Next case](../03-powershell-execution/README.md)

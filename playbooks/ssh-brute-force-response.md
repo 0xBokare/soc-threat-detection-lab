@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources) · [All cases](../investigations/README.md)
+
 # Suspected SSH password guessing
 
 **Use when** — unexpected rejected logins or a success following repeated failures. This is a proposed response guide. No operational containment is claimed.

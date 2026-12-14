@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](01-project-overview.md) · [Next](03-virtual-machine-setup.md)
+[Lab guide](../README.md#lab-guide) · [Previous](01-project-overview.md) · [Next](03-virtual-machine-setup.md)
 
 # 02 · Lab requirements
 
@@ -35,4 +35,4 @@ sha256sum -- *.iso
 
 ---
 
-[Home](../README.md) · [Previous](01-project-overview.md) · [Next](03-virtual-machine-setup.md)
+[Lab guide](../README.md#lab-guide) · [Previous](01-project-overview.md) · [Next](03-virtual-machine-setup.md)

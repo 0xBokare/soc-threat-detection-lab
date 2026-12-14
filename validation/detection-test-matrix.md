@@ -1,3 +1,5 @@
+[Project index](../README.md#validation)
+
 # Detection test matrix
 
 A pass requires a recorded positive event with the expected behavior and corresponding indexed evidence. The tests were reviewed retrospectively. Each row represents one use case regardless of document count. There are four activity types and one additional source-specific policy test.

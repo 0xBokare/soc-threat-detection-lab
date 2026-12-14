@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](02-lab-requirements.md) · [Next](04-network-configuration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](02-lab-requirements.md) · [Next](04-network-configuration.md)
 
 # 03 · Virtual machine setup
 
@@ -23,4 +23,4 @@ Keep the output private because it includes identifiers and paths. Check memory,
 
 ---
 
-[Home](../README.md) · [Previous](02-lab-requirements.md) · [Next](04-network-configuration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](02-lab-requirements.md) · [Next](04-network-configuration.md)

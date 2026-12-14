@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources) · [All cases](../investigations/README.md)
+
 # Unexpected ICMP activity
 
 **Use when** — an unfamiliar sender or unusual destination spread. This is a proposed response guide. No operational containment is claimed.

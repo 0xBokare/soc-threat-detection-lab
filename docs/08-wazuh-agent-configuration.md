@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](07-wazuh-installation.md) · [Next](09-suricata-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](07-wazuh-installation.md) · [Next](09-suricata-installation.md)
 
 # 08 · Wazuh agent configuration
 
@@ -66,4 +66,4 @@ The subscription above is guidance for reproducing the observed EventChannel out
 
 ---
 
-[Home](../README.md) · [Previous](07-wazuh-installation.md) · [Next](09-suricata-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](07-wazuh-installation.md) · [Next](09-suricata-installation.md)

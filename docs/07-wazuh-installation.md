@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](06-windows-installation.md) · [Next](08-wazuh-agent-configuration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](06-windows-installation.md) · [Next](08-wazuh-agent-configuration.md)
 
 # 07 · Wazuh installation
 
@@ -44,4 +44,4 @@ Use the trusted dashboard hostname from Kali and confirm that the initial overvi
 
 ---
 
-[Home](../README.md) · [Previous](06-windows-installation.md) · [Next](08-wazuh-agent-configuration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](06-windows-installation.md) · [Next](08-wazuh-agent-configuration.md)

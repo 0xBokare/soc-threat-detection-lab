@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](13-dashboard-configuration.md) · [Next](15-limitations-and-improvements.md)
+[Lab guide](../README.md#lab-guide) · [Previous](13-dashboard-configuration.md) · [Next](15-limitations-and-improvements.md)
 
 # 14 · Troubleshooting
 
@@ -163,4 +163,4 @@ The original search returned six documents. If the index contains them and Threa
 
 ---
 
-[Home](../README.md) · [Previous](13-dashboard-configuration.md) · [Next](15-limitations-and-improvements.md)
+[Lab guide](../README.md#lab-guide) · [Previous](13-dashboard-configuration.md) · [Next](15-limitations-and-improvements.md)

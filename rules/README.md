@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources)
+
 # Rules and provenance
 
 | Component | Evidence | How to use it |

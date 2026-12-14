@@ -1,3 +1,5 @@
+[Project index](../README.md#validation)
+
 # Setup evidence
 
 The table records all 28 setup images reviewed. Five network captures are summarized to keep global addresses and hardware identifiers private. The planned topology was superseded. All 30 case images appear in the individual [case folders](../investigations/README.md).

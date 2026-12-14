@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources)
+
 # Wazuh dashboard queries
 
 Use DQL with `wazuh-alerts-*`. The first search in each section follows the captured scope or a broad equivalent. The second is a suggested refinement. A narrow result cannot establish the absence of other activity. Use the data view’s field filters if a field is unavailable in DQL.

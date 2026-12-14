@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources) · [All cases](../investigations/README.md)
+
 # Unauthorized file change
 
 **Use when** — an unexpected addition, modification or deletion in a monitored directory. This is a proposed response guide. No operational containment is claimed.

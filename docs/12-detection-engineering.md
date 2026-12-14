@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](11-log-source-integration.md) · [Next](13-dashboard-configuration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](11-log-source-integration.md) · [Next](13-dashboard-configuration.md)
 
 # 12 · Detection engineering
 
@@ -55,4 +55,4 @@ Rule 92027 is supported by nested process creation on the Windows guest. A broad
 
 ---
 
-[Home](../README.md) · [Previous](11-log-source-integration.md) · [Next](13-dashboard-configuration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](11-log-source-integration.md) · [Next](13-dashboard-configuration.md)

@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](09-suricata-installation.md) · [Next](11-log-source-integration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](09-suricata-installation.md) · [Next](11-log-source-integration.md)
 
 # 10 · Sysmon installation
 
@@ -48,4 +48,4 @@ In Discover choose `wazuh-alerts-*`, the correct date and agent 004. Search the 
 
 ---
 
-[Home](../README.md) · [Previous](09-suricata-installation.md) · [Next](11-log-source-integration.md)
+[Lab guide](../README.md#lab-guide) · [Previous](09-suricata-installation.md) · [Next](11-log-source-integration.md)

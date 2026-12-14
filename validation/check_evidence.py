@@ -30,16 +30,42 @@ assert rule.get("id") == custom["rule"]["id"] and rule.findtext("if_sid") == "57
 assert int(rule.get("level")) == custom["rule"]["level"] == 10
 assert rule.findtext("srcip") == custom["data"]["srcip"]
 ET.parse(root / "configurations/wazuh/manager-ossec.conf")
+
+
+def heading_ids(body):
+    """GitHub fragments for the plain ATX headings used in these guides."""
+    ids = set()
+    for heading in re.findall(r"^#{1,6} +(.+)$", body, re.M):
+        base = re.sub(r"[^\w -]", "", heading.strip().lower()).replace(" ", "-")
+        slug = base
+        suffix = 0
+        while slug in ids:
+            suffix += 1
+            slug = f"{base}-{suffix}"
+        ids.add(slug)
+    return ids
+
+
+pages = {p: p.read_text(encoding="utf-8") for p in root.rglob("*.md")}
+headings = {p: heading_ids(body) for p, body in pages.items()}
+index = root / "README.md"
+indexed = set()
 count = 0
-for md in root.rglob("*.md"):
-    body = md.read_text(encoding="utf-8")
+for md, body in pages.items():
     assert body.count("```") % 2 == 0, md
     for url in re.findall(r"\]\(([^)]+)\)",body):
         if url.startswith(("https://","http://")):
             continue
-        target = (md.parent / url.split("#")[0]).resolve()
+        path, _, fragment = url.partition("#")
+        target = (md.parent / path).resolve() if path else md
         assert root in target.parents and target.exists(), (md, url)
+        if fragment:
+            assert fragment in headings.get(target, set()), (md, url)
+        if md == index:
+            indexed.add(target)
         count += 1
+missing = pages.keys() - indexed - {index}
+assert not missing, ("Missing from the project index", sorted(missing))
 for path in cases:
     case = path.parents[1]
     body = (case / "README.md").read_text(encoding="utf-8")

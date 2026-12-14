@@ -1,3 +1,5 @@
+[Project index](../README.md#analyst-resources) · [All cases](../investigations/README.md)
+
 # Suspicious PowerShell execution
 
 **Use when** — unexpected process ancestry or an unexplained elevated shell. This is a proposed response guide. No operational containment is claimed.

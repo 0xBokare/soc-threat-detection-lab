@@ -1,6 +1,8 @@
-[Case register](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
 
 # Investigation 005 — Custom SSH detection
+
+[Triage](#8-alert-triage) · [Timeline](#10-incident-timeline) · [Rule analysis](#12-detection-rule-analysis) · [Response](#16-recommended-incident-response) · [Conclusion](#19-final-investigation-conclusion)
 
 ## 1. Executive Summary
 
@@ -170,3 +172,7 @@ The positive source match is supported. Close the test while keeping duplicate a
 ## 20. References
 
 [Case JSON](logs/alert.json) · [Validation matrix](../../validation/detection-test-matrix.md) · [Technical reference](https://attack.mitre.org/techniques/T1110/)
+
+---
+
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Previous case](../04-file-integrity-monitoring/README.md)

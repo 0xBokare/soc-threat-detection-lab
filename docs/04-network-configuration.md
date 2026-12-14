@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](03-virtual-machine-setup.md) · [Next](05-ubuntu-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](03-virtual-machine-setup.md) · [Next](05-ubuntu-installation.md)
 
 # 04 · Network configuration
 
@@ -67,4 +67,4 @@ The default ports are deployment guidance. Captures do not prove every firewall 
 
 ---
 
-[Home](../README.md) · [Previous](03-virtual-machine-setup.md) · [Next](05-ubuntu-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](03-virtual-machine-setup.md) · [Next](05-ubuntu-installation.md)

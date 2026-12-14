@@ -1,4 +1,4 @@
-[Home](../README.md) · [Next](02-lab-requirements.md)
+[Lab guide](../README.md#lab-guide) · [Next](02-lab-requirements.md)
 
 # 01 · Project overview
 
@@ -27,6 +27,18 @@ For an interview, start with the [executive summary](../reports/executive-summar
 | 14 | [Troubleshooting](14-troubleshooting.md) |
 | 15 | [Limitations and improvements](15-limitations-and-improvements.md) |
 
+## Lab inventory
+
+Kali Linux ran on the physical workstation and connected to a mobile hotspot. VirtualBox bridged both guests to the host's Wi-Fi adapter. The addresses below describe the recorded lab. See the [network topology](../architecture/network-topology.png) and [resource recommendations](02-lab-requirements.md#resource-choices) before rebuilding.
+
+| System | Lab address | Role and recorded resources |
+|---|---|---|
+| Kali Linux | 10.39.148.10 | VirtualBox host, analyst workstation and SSH client. CPU and memory were unrecorded. |
+| Ubuntu 26.10 | 10.39.148.1 | Wazuh manager, indexer, dashboard and Suricata. Agent `000` reported local activity. The initial VM profile used 2 GB RAM and a 25 GB virtual disk. |
+| Windows 10 Home | 10.39.148.140 | Sysmon and Wazuh agent `004` in group `Lab-1`. The inventory recorded one core and 2 GB RAM. |
+
+The Wazuh stack and Windows agent ran **4.14.11**. The lab notes list **Suricata 8.0.6** on `enp0s3`. Sysmon reported support for schema **4.91**. The Sysmon, VirtualBox and Kali release numbers were unrecorded.
+
 ## Detection workflow
 
 ![Nine stages from test to reporting](../architecture/detection-workflow.png)
@@ -48,4 +60,4 @@ These portfolios informed presentation and organization. The events and configur
 
 ---
 
-[Home](../README.md) · [Next](02-lab-requirements.md)
+[Lab guide](../README.md#lab-guide) · [Next](02-lab-requirements.md)

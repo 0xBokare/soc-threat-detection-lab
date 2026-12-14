@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](14-troubleshooting.md) · [Cases](../investigations/README.md)
+[Lab guide](../README.md#lab-guide) · [Previous](14-troubleshooting.md) · [Cases](../investigations/README.md)
 
 # 15 · Limitations and improvements
 
@@ -19,4 +19,4 @@ The repository retains private lab addresses, host labels, process identifiers a
 
 ---
 
-[Home](../README.md) · [Previous](14-troubleshooting.md) · [Cases](../investigations/README.md)
+[Lab guide](../README.md#lab-guide) · [Previous](14-troubleshooting.md) · [Cases](../investigations/README.md)

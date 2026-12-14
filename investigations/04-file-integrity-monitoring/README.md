@@ -1,6 +1,8 @@
-[Case register](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/unauthorized-file-modification.md)
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/unauthorized-file-modification.md)
 
 # Investigation 004 — File integrity monitoring
+
+[Triage](#8-alert-triage) · [Timeline](#10-incident-timeline) · [Rule analysis](#12-detection-rule-analysis) · [Response](#16-recommended-incident-response) · [Conclusion](#19-final-investigation-conclusion)
 
 ## 1. Executive Summary
 
@@ -203,3 +205,7 @@ Real-time addition monitoring worked for the selected file. Keep modification an
 ## 20. References
 
 [Case JSON](logs/alert.json) · [Validation matrix](../../validation/detection-test-matrix.md) · [Technical reference](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/basic-settings.html)
+
+---
+
+[Project index](../../README.md#investigations) · [All cases](../README.md) · [Previous case](../03-powershell-execution/README.md) · [Next case](../05-custom-detection/README.md)

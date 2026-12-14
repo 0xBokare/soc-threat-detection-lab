@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](04-network-configuration.md) · [Next](06-windows-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](04-network-configuration.md) · [Next](06-windows-installation.md)
 
 # 05 · Ubuntu installation
 
@@ -51,4 +51,4 @@ Check that the shell now reports the expected user and hostname. Exit the sessio
 
 ---
 
-[Home](../README.md) · [Previous](04-network-configuration.md) · [Next](06-windows-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](04-network-configuration.md) · [Next](06-windows-installation.md)

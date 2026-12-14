@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](05-ubuntu-installation.md) · [Next](07-wazuh-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](05-ubuntu-installation.md) · [Next](07-wazuh-installation.md)
 
 # 06 · Windows installation
 
@@ -22,4 +22,4 @@ Get-TimeZone
 
 ---
 
-[Home](../README.md) · [Previous](05-ubuntu-installation.md) · [Next](07-wazuh-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](05-ubuntu-installation.md) · [Next](07-wazuh-installation.md)

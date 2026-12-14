@@ -1,13 +1,21 @@
+[Project index](../README.md#investigations) · [Dashboard queries](../threat-hunting/wazuh-dashboard-queries.md) · [Test results](../validation/detection-test-matrix.md)
+
 # Investigation register
 
-Each case follows the same 20-section review. The case number follows the portfolio order. The original scenarios were numbered 1, 3, 2, 4 and 5 respectively. The PowerShell test marker retains its original number.
+Open a case to review the investigation. Each JSON link opens one saved Wazuh alert. The level records the rule priority. All five cases were authorized lab exercises.
 
-| Case | Telemetry | Rule | Level | ATT&CK context |
+| Investigation | Source | Wazuh rule | Level | Evidence |
 |---|---|---|---|---|
-| [001 · ICMP network detection](../investigations/01-network-icmp-detection/README.md) | Suricata EVE | 100005 | 5 | Unmapped · T1018 conditional |
-| [002 · SSH authentication failures](../investigations/02-ssh-authentication-failures/README.md) | SSH journal | 5760 | 5 | T1110.001 · context |
-| [003 · PowerShell execution](../investigations/03-powershell-execution/README.md) | Sysmon Event 1 | 92027 | 4 | T1059.001 · execution |
-| [004 · File integrity monitoring](../investigations/04-file-integrity-monitoring/README.md) | Syscheck | 554 | 5 | Unmapped · file addition |
-| [005 · Custom SSH detection](../investigations/05-custom-detection/README.md) | SSH auth.log | 100200 | 10 | T1110 · rule tag |
+| [001 · ICMP traffic](01-network-icmp-detection/README.md) | Suricata EVE | 100005 | 5 | [JSON](01-network-icmp-detection/logs/alert.json) · [Screenshots](01-network-icmp-detection/evidence/) |
+| [002 · SSH failures](02-ssh-authentication-failures/README.md) | SSH journal | 5760 | 5 | [JSON](02-ssh-authentication-failures/logs/alert.json) · [Screenshots](02-ssh-authentication-failures/evidence/) |
+| [003 · PowerShell execution](03-powershell-execution/README.md) | Sysmon Event 1 | 92027 | 4 | [JSON](03-powershell-execution/logs/alert.json) · [Screenshots](03-powershell-execution/evidence/) |
+| [004 · File integrity](04-file-integrity-monitoring/README.md) | Syscheck | 554 | 5 | [JSON](04-file-integrity-monitoring/logs/alert.json) · [Screenshots](04-file-integrity-monitoring/evidence/) |
+| [005 · Custom SSH rule](05-custom-detection/README.md) | SSH auth.log | 100200 | 10 | [JSON](05-custom-detection/logs/alert.json) · [Screenshots](05-custom-detection/evidence/) |
 
-Read the alert in each logs directory alongside the case screenshots. Each JSON file is one reformatted indexed document from the lab notes. It is not a complete historical export. All browser times labeled IST are UTC+05:30. [Evidence manifest](../validation/evidence-manifest.csv) · [Technical report](../reports/technical-report.md)
+## Reading the evidence
+
+- **Time zones.** The dashboard uses IST (UTC+05:30). The case timelines use UTC.
+- **Case numbers.** The SSH and PowerShell cases changed order after testing. The PowerShell marker retains the original scenario number 2.
+- **Alert counts.** Each JSON file contains a single reformatted document from the lab notes. The full set of source records is unavailable. In case 005 the source of the second alert remains unverified.
+
+[MITRE ATT&CK mapping](../reports/mitre-attack-mapping.md) · [Evidence manifest](../validation/evidence-manifest.csv) · [Technical report](../reports/technical-report.md)

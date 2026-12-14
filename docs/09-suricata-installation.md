@@ -1,4 +1,4 @@
-[Home](../README.md) · [Previous](08-wazuh-agent-configuration.md) · [Next](10-sysmon-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](08-wazuh-agent-configuration.md) · [Next](10-sysmon-installation.md)
 
 # 09 · Suricata installation
 
@@ -94,4 +94,4 @@ The last command counts successfully parsed rows only. Compare the failure list 
 
 ---
 
-[Home](../README.md) · [Previous](08-wazuh-agent-configuration.md) · [Next](10-sysmon-installation.md)
+[Lab guide](../README.md#lab-guide) · [Previous](08-wazuh-agent-configuration.md) · [Next](10-sysmon-installation.md)
