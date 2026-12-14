@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check historical evidence and repository structure
@@ -20,7 +20,7 @@ jobs:
         run: python3 -IB -m unittest discover -s validation -p 'test_*.py'
       - name: Parse YAML fragments without object construction
         run: ruby -ryaml -e 'ARGV.each { |path| YAML.safe_load(File.read(path), aliases:false) }' configurations/*/*.yaml
-      - name: Check synthetic expectations
+      - name: Check expectations, boundary cases and in-memory mutations
         run: node validation/run-fixtures.mjs
       - name: Check Linux script syntax
         run: bash -n scripts/health-linux.sh
@@ -32,3 +32,37 @@ jobs:
           [void][System.Management.Automation.Language.Parser]::ParseFile(
             (Resolve-Path 'scripts/health-windows.ps1').Path, [ref]$tokens, [ref]$errors)
           if ($errors.Count) { throw ($errors -join [Environment]::NewLine) }
+      - name: Record native tool availability without starting services
+        run: |
+          for name in wazuh-logtest wazuh-analysisd suricata; do
+            if command -v "$name" >/dev/null || test -x "/var/ossec/bin/$name"; then
+              echo "native tool $name available"
+            else
+              echo "native tool $name unavailable"
+            fi
+          done
+      - name: Build and verify the printable report
+        run: |
+          python3 -IB reports/build_report.py > "$RUNNER_TEMP/report.html"
+          python3 -IB reports/build_report.py | cmp - "$RUNNER_TEMP/report.html"
+          google-chrome --headless --disable-background-networking --no-pdf-header-footer \
+            --user-data-dir="$RUNNER_TEMP/report-profile" \
+            --print-to-pdf="$RUNNER_TEMP/report.pdf" "file://$RUNNER_TEMP/report.html"
+          python3 -IB - "$RUNNER_TEMP/report.pdf" <<'PY'
+          from pathlib import Path
+          import re, sys
+          pdf = Path(sys.argv[1]).read_bytes()
+          pages = len(re.findall(rb"/Type\s*/Page\b", pdf))
+          if not pdf.startswith(b"%PDF-") or not pdf.rstrip().endswith(b"%%EOF") or pages != 2:
+              raise SystemExit(f"Unexpected PDF structure or page count {pages}")
+          print("PASS | repeatable HTML | 2 PDF pages")
+          PY
+      - name: Publish generated report only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: soc-lab-report
+          path: |
+            ${{ runner.temp }}/report.html
+            ${{ runner.temp }}/report.pdf
+          if-no-files-found: error
+          retention-days: 14

@@ -1,10 +1,11 @@
 # SOC Threat Detection Lab
 
+[![Validate portfolio](https://github.com/0xBokare/soc-threat-detection-lab/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/0xBokare/soc-threat-detection-lab/actions/workflows/validate.yml)
 ![Wazuh 4.14.11](https://img.shields.io/badge/Wazuh-4.14.11-1769AA) ![Suricata 8.0.6](https://img.shields.io/badge/Suricata-8.0.6-B84A16) ![Sysmon Event 1](https://img.shields.io/badge/Sysmon-Event%201-31546A)
 
 I built a SOC lab to trace alerts from the original event to an L1 triage decision. In five authorized exercises, I correlated network, authentication, process and file activity, checked the evidence and documented when to escalate.
 
-**[Start with the SSH walkthrough](demo/README.md)** · [Five cases](#investigations) · [L1 tickets](investigations/README.md#l1-tickets) · [Executive summary](reports/executive-summary.md) · [Technical report](reports/technical-report.md)
+**[Start with the SSH walkthrough](demo/README.md)** · [Five cases](#investigations) · [L1 tickets](investigations/README.md#l1-tickets) · [Executive summary](reports/executive-summary.md) · [Technical report](reports/technical-report.md) · [Printable report](reports/technical-report.md#build-the-current-report)
 
 **5 saved alerts** · **52 screenshots** · **2 preserved custom rules** · **1 enrolled endpoint** · December 6–14, 2026
 
@@ -49,7 +50,7 @@ One reporting-host filter hid Ubuntu SSH events. Clearing it restored visibility
 | Check | Result |
 |---|---|
 | Five historical positive cases and 57 published evidence hashes | PASS |
-| 43 synthetic expectations in the offline model | PASS |
+| 43 synthetic expectations, 18 regression checks and 26 detected mutations | PASS |
 | Fresh native engine and live delivery tests | NOT RUN |
 | Original 100005 and 100503 XML, Sysmon policy and complete SSH exports | EVIDENCE UNAVAILABLE |
 
@@ -58,7 +59,7 @@ python3 -IB validation/check_evidence.py
 node validation/run-fixtures.mjs
 ```
 
-[Test matrix](validation/detection-test-matrix.md) · [Open gaps](validation/detection-gaps.md) · [Manual lab checks](validation/manual-lab.md) · [Setup screenshots](screenshots/README.md) · [Manifest](validation/evidence-manifest.csv) · [CI](.github/workflows/validate.yml)
+[Test matrix](validation/detection-test-matrix.md) · [Open gaps](validation/detection-gaps.md) · [Manual lab checks](validation/manual-lab.md) · [Setup screenshots](screenshots/README.md) · [Manifest](validation/evidence-manifest.csv) · [CI runs](https://github.com/0xBokare/soc-threat-detection-lab/actions/workflows/validate.yml)
 
 ## Lab guide
 
