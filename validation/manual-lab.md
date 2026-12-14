@@ -11,6 +11,8 @@
 3. Use **PASS** only for an executed check with matching retained evidence. Use **FAIL** for an observed mismatch, **NOT RUN** for pending work, **BLOCKED** for an unmet prerequisite and **EVIDENCE UNAVAILABLE** for a missing historic artifact. Keep engine results separate from delivery results.
 4. For delivery, verify the source event, manager record in `/var/ossec/logs/alerts/alerts.json` and full indexed JSON in `wazuh-alerts-*`. Capture the absolute time range, agent, filters and document detail. For a negative control retain proof that input arrived, an unfiltered baseline and a scoped zero-result search after normal ingestion catches up. A silent collector cannot pass a negative control.
 
+Copy [the seven blank native records](native-tests.json) outside the checkout before testing. The source SHA-256 covers the checked-in rule file. Record the actual engine version and hash the effective configuration separately. For multiple files, hash a sorted inventory of their digests and preserve the inventory with the run. For each positive and control record UTC, actual selection, relevant fields, test status and private evidence paths. Use separate copies if outcomes differ. Keep absent observations null. A competing winner or a missing input is a reason to investigate.
+
 ## SSH without login attempts
 
 **Source policy.** Start a fresh `sudo /var/ossec/bin/wazuh-logtest` with the archived rule installed on the clone. Paste just the raw message returned by the following command from the project root.
@@ -26,6 +28,15 @@ Expect a decoded `srcip` of `10.39.148.10` and a target of 100200 at level 10. I
 Repeat in fresh sessions with only four failures, with a different final success address and with the success delayed more than 300 seconds after the cluster. Expect no 100211 in each. Capture whether another rule takes precedence, when counters reset and whether agent and source match. For a delivery test use approved retained SSH input on a dedicated disposable log source with the same decoder and a documented test location. Do not append to system authentication logs. If no such replay facility exists, mark delivery **BLOCKED**.
 
 **Historical reconciliation.** Export all six 5760 documents from December 12 and both 100200 documents from December 14 if still retained. Use the [original windows](../threat-hunting/wazuh-dashboard-queries.md). For each export record `_index`, `_id`, Wazuh `id`, `location`, `full_log`, UTC source time, host, PID, source address, port, account and outcome. Compare with original journal and file records. Preserve both rows and document conflicts. Equal timestamps or matching keys alone do not resolve identity. Replays cannot recover absent originals.
+
+Compare one search window at a time in a private directory. The [read-only utility](reconcile_ssh.py) accepts individual Wazuh JSON documents, lists, JSON Lines or OpenSearch hits. Supply the year and offset only when verified for yearless syslog timestamps.
+
+```sh
+python3 -IB validation/reconcile_ssh.py --syslog-year 2026 --syslog-offset +0000 /private/dec12.json
+python3 -IB validation/reconcile_ssh.py /private/dec14.json
+```
+
+Row numbers follow file and export order. A candidate shares original time, reporter, message host, PID, IP, port, account, outcome and message body. Inspect source locations and exact-line equality separately. Conflicting identities are distinct. Unsupported messages, repeated document IDs and unresolved time precision require manual review. No classification removes evidence. A single export provides no comparison. The two archived sets remain unresolved.
 
 ## ICMP sensor and delivery
 

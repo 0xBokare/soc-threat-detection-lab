@@ -260,6 +260,28 @@ def proposals(alerts, xml):
         require(token in sensor, f"Experimental signature / {token}")
 
 
+def native_templates(docs, xml):
+    """Do not confuse a source-file digest or blank template with a native result."""
+    rows = docs[ROOT / "validation/native-tests.json"]["records"]
+    expected = {int(r.get("id")) for r in xml["rules/experimental/wazuh.xml"].findall("rule")}
+    expected.add(1000002)
+    require(len(rows) == len(expected) and {r["rule_id"] for r in rows} == expected,
+            "Native templates must cover each candidate once")
+    for row in rows:
+        rid = row["rule_id"]
+        engine, version, name = (("Suricata", "8.0.6", "icmp.rules") if rid == 1000002 else
+                                 ("Wazuh", "4.14.11", "wazuh.xml"))
+        require((row["engine"], row["target_version"]) == (engine, version), rid)
+        path = "rules/experimental/" + name
+        require(row["rule_source"] == path and
+                row["rule_source_sha256"] == digest(read(ROOT / path).encode()), (rid, path))
+        for key in ("required_telemetry", "positive_input", "negative_control", "expected_result"):
+            require(row[key].strip(), (rid, key))
+        require(row["status"] == "NOT RUN" and row["evidence_references"] == [] and
+                all(row[key] is None for key in ("configuration_sha256", "actual_result",
+                    "winning_rule_id", "execution_utc", "engine_version")), (rid, "blank template"))
+
+
 def main():
     files = inventory()
     hashes = evidence(files)
@@ -268,6 +290,7 @@ def main():
     alerts = cases(docs, links)
     baseline(alerts, xml)
     proposals(alerts, xml)
+    native_templates(docs, xml)
     print(f"PASS | {hashes} evidence hashes | {len(alerts)} cases | "
           f"{len(docs)} JSON | {len(xml)} XML documents | {len(links)} pages | "
           f"{sum(map(len, links.values()))} relative links")
