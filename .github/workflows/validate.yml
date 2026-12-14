@@ -16,3 +16,15 @@ jobs:
           persist-credentials: false
       - name: Check historical evidence and repository structure
         run: python3 -IB validation/check_evidence.py
+      - name: Check synthetic expectations
+        run: node validation/run-fixtures.mjs
+      - name: Check Linux script syntax
+        run: bash -n scripts/health-linux.sh
+      - name: Check PowerShell script syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path 'scripts/health-windows.ps1').Path, [ref]$tokens, [ref]$errors)
+          if ($errors.Count) { throw ($errors -join [Environment]::NewLine) }
