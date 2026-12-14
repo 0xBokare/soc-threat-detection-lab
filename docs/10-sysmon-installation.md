@@ -2,7 +2,7 @@
 
 # 10 · Sysmon installation
 
-### Install the Windows sensor
+## Install the Windows sensor
 
 The archive view shows Sysmon, Sysmon64 and Sysmon64a. The service output confirms the x64 binary and driver. The observed configuration was `C:\Users\User\Downloads\Sysmon\sysconfig.xml`. The installer reported schema 3.30 versus current 4.91 and still started the driver and service. Its log reports a 904-byte configuration. The original XML contents were absent.
 
@@ -20,11 +20,11 @@ Get-Service Sysmon64,WazuhSvc
 Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 3
 ```
 
-Run ` .\Sysmon64.exe -s` to inspect supported schema and `.\Sysmon64.exe -c` to review active settings. Preserve managed policies before any change. The default installation is a rebuild option. The lab used an external policy. [Recorded policy metadata](../configurations/sysmon/sysmon-config.xml) is preserved without inventing the filter contents. Review existing centrally managed settings before making changes.
+Run `.\Sysmon64.exe -s` to inspect the supported schema and `.\Sysmon64.exe -c` to review active settings. Preserve any managed policy before making changes. The default installation above is one rebuild option. The lab used an external policy. The archive includes its [schema and file size](../configurations/sysmon/sysmon-config.xml). The original filter definitions are unavailable.
 
 ## Verify Windows forwarding separately from process creation
 
-In Event Viewer open Applications and Services Logs → Microsoft → Windows → Sysmon → Operational. Filter Event ID 1. On December 11 the operator restarted WazuhSvc and generated `WAZUH_SYSMON_TEST_001`. The local event identified PID 6828 at 02:34:46.645 UTC. The following command reproduces the preflight on the Windows guest after enrollment.
+Configure the [Wazuh event channel subscription](08-wazuh-agent-configuration.md#windows-event-channel) if it is missing. In Event Viewer, open Applications and Services Logs → Microsoft → Windows → Sysmon → Operational. Filter Event ID 1. On December 11 the operator restarted WazuhSvc and generated `WAZUH_SYSMON_TEST_001`. The local event identified PID 6828 at 02:34:46.645 UTC. The following command reproduces the preflight on the Windows guest after enrollment.
 
 ```powershell
 powershell.exe -NoProfile -Command "Write-Output 'WAZUH_SYSMON_TEST_001'"

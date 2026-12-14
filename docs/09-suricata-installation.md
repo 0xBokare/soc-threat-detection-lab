@@ -2,33 +2,31 @@
 
 # 09 · Suricata installation
 
-### Prepare Ubuntu telemetry
+## Prepare Ubuntu telemetry
 
 Install the distribution packages on a fresh guest. The repository version may differ from the recorded Suricata 8.0.6. Keep existing SSH access settings and use saved messages for rule testing.
 
 ```bash
 sudo apt-get update
-sudo apt-get install suricata jq openssh-server
+sudo apt-get install suricata jq
 suricata -V
-systemctl is-active ssh
 ip -br link
 ```
 
-Continue with [collector configuration](11-log-source-integration.md). Take a clean snapshot once the services pass their checks. Preserve a separate copy of policies and record the VM state before each exercise.
+Before changing the sensor, save the existing configuration and rules outside the active rules directory. The [collector configuration guide](11-log-source-integration.md) includes a backup procedure.
 
 ## Suricata sensor and EVE
 
 Confirm the service capture interface with `systemctl cat suricata`. In `/etc/suricata/suricata.yaml`, set the active capture interface to the lab NIC and set `vars.address-groups.HOME_NET` to `"[10.39.148.0/24]"` for this topology. Keep existing rules. Add the [ICMP signature](../rules/suricata/local.rules) once to `/etc/suricata/rules/local.rules` and reference that absolute path under the existing `rule-files` list. Verify that the enabled EVE output includes alerts.
 
 ```bash
-sudo suricata -T -c /etc/suricata/suricata.yaml
-# Proceed only after successful validation
-sudo systemctl restart suricata
-sudo systemctl is-active suricata
+sudo suricata -T -c /etc/suricata/suricata.yaml &&
+  sudo systemctl restart suricata &&
+  sudo systemctl is-active suricata
 sudo tail -n 10 /var/log/suricata/eve.json | jq -c '.event_type'
 ```
 
-Inside the Ubuntu manager's `/var/ossec/etc/ossec.conf` add this block once.
+On the Ubuntu manager, add this block once inside `<ossec_config>` in `/var/ossec/etc/ossec.conf`. Use the [configuration checks and restart procedure](11-log-source-integration.md#validate-and-recover) before checking the dashboard. The file integrity test in that section is a separate exercise.
 
 ```xml
 <localfile>

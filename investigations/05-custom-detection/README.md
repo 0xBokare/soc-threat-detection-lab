@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-The local SSH rule raised a level-10 alert for the designated Kali address. One recorded test produced two alert documents 80 milliseconds apart.
+Rule 100200 raised two level-10 alerts 80 milliseconds apart during one documented SSH denial. The first alert came from `/var/log/auth.log`. The second alert’s source remains unverified.
 
 ## 2. Incident Information
 
@@ -34,17 +34,22 @@ See the [verified network layout](../../docs/04-network-configuration.md).
 
 ## 5. Relevant Log Sources
 
-The editor establishes the conditions. The terminal shows two manager timestamps. The exported file alert provides the original sshd message.
+The XML defines the source and parent rule. The terminal shows two Wazuh timestamps. The saved alert includes the original SSH message from `/var/log/auth.log`.
 
 Reporter **ubantu (000)** · location `/var/log/auth.log` · decoder `sshd`.
+
+<details>
+<summary>Figure 1 · Local Wazuh rule and parent condition</summary>
 
 ![The local rule specifies parent 5716 and the Kali address.](evidence/01-rule-xml.png)
 
 *Figure 1. The local rule specifies parent 5716 and the Kali address.*
 
-## 6. Controlled Attack Simulation
+</details>
 
-The recorded test contains one controlled denial. The analyst compared the event to a source-specific rule already added beside 100001.
+## 6. Controlled Lab Test
+
+The Kali terminal shows one rejected SSH session. The Ubuntu terminal shows the manager records selected by rule ID `100200`.
 
 ![One controlled denial appears alongside two manager alerts.](evidence/02-paired-alerts.png)
 
@@ -54,41 +59,45 @@ The recorded test contains one controlled denial. The analyst compared the event
 
 Select manager 000, search for rule 100200 and compare the two hits to the terminal timestamps. Expand the earlier result.
 
+<details>
+<summary>Figure 3 · Two results in the dashboard</summary>
+
 ![The dashboard lists two custom alerts.](evidence/03-custom-results.png)
 
 *Figure 3. The dashboard lists two custom alerts.*
 
+</details>
+
 ## 8. Alert Triage
 
-Focused search for the captured window in `wazuh-alerts-*`
+Use the following query in `wazuh-alerts-*` for the recorded time window.
 
 ```text
 rule.id:"100200" AND data.srcip:"10.39.148.10"
 ```
 
-The split terminal shows a single controlled denial and two manager outputs. The first event’s `firedtimes` equals one even though two documents appear in the result set. Use the original event identity to reconcile the pair. The correct case disposition is one documented test with two records and a probable duplicate collection path.
+The first record has `firedtimes` set to `1`. This field alone cannot establish how many attempts occurred. Both alerts identify the same source address, but the second record’s message and log location are missing.
 
-To complete the attribution, export the second record and compare the source account, port, PID, message and time. If they agree across different locations, group them for counting and preserve both documents. If the records differ, retain separate entries and investigate the second source. No successful login is established by these data.
+To complete the attribution, export the second record and compare the client address, target account, port, PID, message and time. If they agree across different locations, group them for counting and preserve both documents. If the records differ, retain separate entries and investigate the second source. No successful login is established by these data.
+
+<details>
+<summary>Figure 4 · First alert and its log source</summary>
 
 ![The first alert records the file path of the log source and level 10.](evidence/04-custom-detail.png)
 
 *Figure 4. The first alert records the file path of the log source and level 10.*
 
+</details>
+
 ## 9. Technical Investigation
 
-### 9.1 Source IP analysis
+| Check | Evidence |
+|---|---|
+| Client | The decoded address `10.39.148.10` matched the source condition in rule 100200. |
+| Reporter | The Ubuntu manager `ubantu` processed the local SSH event as agent `000`. |
+| Account | The saved `full_log` field identifies `ubantu` as the account and `57034` as the client port. |
 
-10.39.148.10 matches the reviewed rule condition.
-
-### 9.2 Destination host analysis
-
-The host ubantu processed the event locally.
-
-### 9.3 Targeted account analysis
-
-The rejection concerned ubantu, as recorded in full_log.
-
-### 9.4 Authentication log analysis
+### Authentication log analysis
 
 1. Review local rule 100001 and preserve it. The lab added [rule 100200](../../rules/wazuh/local_rules.xml) with parent 5716 and source 10.39.148.10.
 2. Use the [offline replay procedure](../../docs/12-detection-engineering.md) to check the parent and compare a different source address.
@@ -101,23 +110,26 @@ sudo jq -c 'select((.rule.id|tostring)=="100200") |
   /var/ossec/logs/alerts/alerts.json | tail -n 10
 ```
 
-### 9.5 Wazuh alert analysis
+### Wazuh alert analysis
 
-The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. The first alert arrived at .776 and the second at .856. The notes attribute the pair to auth.log and journald. Only the file document is expanded, so the second location remains unverified.
+The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. Wazuh recorded alerts at 03:27:24.776 and 03:27:24.856 UTC. The lab notes suggest that `auth.log` and `journald` both supplied the message. Only the first record includes the log location in the retained evidence.
 
-### 9.6 Event correlation
+### Event correlation
 
-The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier case ended at 5760. Replay the raw line on the target ruleset to verify the actual chain.
+The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier SSH case matched rule 5760. Replay the raw line on the target ruleset to verify the actual chain.
 
-**Selected fields from the archived document**
+<details>
+<summary>View the saved alert excerpt</summary>
 
 ```text
 2026-12-14T03:27:24.366716+00:00 ubantu sshd-session[5096]: Failed password for ubantu from 10.39.148.10 port 57034 ssh2
 ```
 
+</details>
+
 ## 10. Incident Timeline
 
-UTC unless specified. Undated entries refer to the alert date.
+Times are in UTC on December 14, 2026 unless otherwise marked.
 
 | Time | Observation | Interpretation |
 |---|---|---|
@@ -131,8 +143,6 @@ UTC unless specified. Undated entries refer to the alert date.
 
 10.39.148.10 · source port 57034 · PID 5096 · account ubantu · level 10 · 100200
 
-These are lab correlation values. Do not add them to a blocklist.
-
 ## 12. Detection Rule Analysis
 
 Rule 100200 requires 5716 on the same event and a matching source. There is no frequency setting. The earlier 5760 case cannot establish this event’s ancestry.
@@ -145,7 +155,7 @@ T1110 is the local rule annotation. A source match on one event cannot demonstra
 
 ## 14. False Positive Assessment
 
-A reused DHCP lease could assign the lab address to another host. Verify lease ownership and compare input locations. This test met the detector condition as intended.
+A reused DHCP lease could assign the lab address to another host. Verify lease ownership and compare input locations.
 
 ## 15. Impact Assessment
 
@@ -167,7 +177,7 @@ Validate a parent rule against the live decoder path. Never infer a threshold si
 
 ## 19. Final Investigation Conclusion
 
-The positive source match is supported. Close the test while keeping duplicate attribution and negative-control testing open. The supplied evidence does not establish successful compromise.
+The source-specific rule matched the designated address. I recorded one authorized exercise and two alerts. The second full message is needed to decide whether both alerts represent the same event.
 
 ## 20. References
 

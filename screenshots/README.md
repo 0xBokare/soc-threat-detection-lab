@@ -2,7 +2,7 @@
 
 # Setup evidence
 
-The table records all 28 setup images reviewed. Five network captures are summarized to keep global addresses and hardware identifiers private. The planned topology was superseded. All 30 case images appear in the individual [case folders](../investigations/README.md).
+The table records all 28 setup images reviewed. Five network captures are summarized to keep global addresses and hardware identifiers private. The planned topology was superseded. The [case register](../investigations/README.md) links to 30 additional screenshots. The public copy of [case 002, figure 4](../investigations/02-ssh-authentication-failures/evidence/04-client-session.png) masks a global IPv6 address. The manifest covers the redacted image.
 
 | Source | Finding | Capture |
 |---|---|---|

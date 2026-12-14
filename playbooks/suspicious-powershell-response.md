@@ -2,7 +2,7 @@
 
 # Suspicious PowerShell execution
 
-**Use when** — unexpected process ancestry or an unexplained elevated shell. This is a proposed response guide. No operational containment is claimed.
+Use this playbook for unexplained elevated PowerShell activity or unexpected process ancestry. The steps are recommendations for an authorized response. The lab did not test containment.
 
 ## 1. Preserve evidence
 

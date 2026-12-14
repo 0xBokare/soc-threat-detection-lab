@@ -4,12 +4,14 @@
 
 **6–14 December 2026 · Controlled home lab · Balaji Subhash Bokare**
 
-The lab produced searchable alerts for five controlled tests across four data sources. The most important finding was that collection and search settings changed how many SSH events an analyst could see. A Windows filter hid Ubuntu failures. A later test generated two manager records for one documented denial. The second record’s original location remains unverified.
+All five authorized tests produced searchable alerts. The clearest operational finding came from SSH. A filter for the Windows endpoint hid six Ubuntu records. In a separate test, one documented password rejection appeared alongside two alerts 80 milliseconds apart.
+
+**Why it matters.** A narrow search can hide activity, and counting every alert as a separate attempt can inflate the apparent number of failures. The [guided walkthrough](../demo/README.md) shows how to verify the reporting host and compare a dashboard result with its source.
 
 ## Decisions
 
 - Close the five exercises as authorized activity. The retained samples provide no evidence of successful compromise.
-- Verify the two SSH ingestion paths before relying on frequency alerts. Avoid using document counts as login counts.
+- Compare the journal and file inputs before using counts to trigger escalation. The second alert’s original source remains unverified.
 - Preserve a complete set of source records and control results on the next run. Confirm that the monitoring stack can recover after a restart on a suitably sized host.
 
 ## Scope

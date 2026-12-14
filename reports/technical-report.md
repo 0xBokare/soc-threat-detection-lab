@@ -20,7 +20,7 @@ Kali hosted the Windows and Ubuntu guests in VirtualBox. Ubuntu combined the man
 
 ### ICMP network detection
 
-The flow began at 03:42:05.083341 UTC. The selected packet arrived at 03:45:17.260169 UTC. Type 8 and code 0 identify an echo request. The packet action was allowed. Suricata severity 3 and Wazuh level 5 belong to separate scoring systems.
+The flow began at 03:42:05.083341 UTC. Suricata recorded the selected packet at 03:45:17.260169 UTC. Type 8 and code 0 identify an echo request. The packet action was allowed. Suricata severity 3 and Wazuh level 5 belong to separate scoring systems.
 
 The selected flow already counted ten packets toward the server. The dashboard also covers multiple tests. The capture supports visibility between these hosts, but the packet cannot be assigned uniquely to one five-request command. Agent 000 identifies the sensor host. The Windows address sits in the network payload.
 
@@ -28,11 +28,11 @@ The selected flow already counted ten packets toward the server. The dashboard a
 
 ### SSH authentication failures
 
-At 04:31:55 UTC, sshd-session PID 7207 recorded a failed password for `ubantu` from 10.39.148.10 port 45044. The initial plan referenced an invalid username and rules 5710 or 5716. The indexed record names an existing lab account and ends at 5760.
+At 04:31:55 UTC, sshd-session PID 7207 recorded a failed password for `ubantu` from 10.39.148.10 port 45044. The initial plan referenced an invalid username and rules 5710 or 5716. The indexed record identifies the existing lab account and matches rule 5760.
 
 The event belongs to manager 000. Filtering on agent 004 excluded it even though the index contained results. Compare source time, account, process, port and location before counting distinct attempts. T1110.001 and T1021.004 are alert annotations. This record establishes neither a successful login nor lateral movement.
 
-**Decision** — The journal and Wazuh agree on the selected rejection. Close the exercise and retain a duplicate-input follow-up.
+**Decision** — The journal and Wazuh agree on the selected rejection. Verify the original messages before treating the six dashboard records as separate attempts.
 
 ### PowerShell execution
 
@@ -52,11 +52,11 @@ The digest corroborates the content described in the notes. Ownership alone cann
 
 ### Custom SSH detection
 
-The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. The first alert arrived at .776 and the second at .856. The notes attribute the pair to auth.log and journald. Only the file document is expanded, so the second location remains unverified.
+The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. The manager recorded the first alert at 03:27:24.776 UTC and the second at 03:27:24.856 UTC. The notes suggest that `auth.log` and `journald` both supplied the message. Only the first alert has a saved source location, so the second remains unverified.
 
-The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier case ended at 5760. Replay the raw line on the target ruleset to verify the actual chain.
+The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier SSH case matched rule 5760. Replay the raw line on the target ruleset to verify the actual chain.
 
-**Decision** — The positive source match is supported. Close the test while keeping duplicate attribution and negative-control testing open.
+**Decision** — Rule 100200 matched the designated source. To close the remaining questions, compare both original records and verify that an event from a different source does not trigger this rule.
 
 ## Operational follow-up
 

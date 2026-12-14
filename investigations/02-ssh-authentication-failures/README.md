@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-Six documents matched SSH failure rule 5760 after clearing the Windows agent filter. The expanded journal record identifies the Ubuntu account and Kali source.
+A Windows agent filter hid the SSH failures on Ubuntu. Removing it revealed six Wazuh records for rule 5760. The expanded record matches a journal entry for the lab account. The other five records require separate verification.
 
 ## 2. Incident Information
 
@@ -38,6 +38,9 @@ The service journal preserves process IDs and event times. A separate auth.log i
 
 Reporter **ubantu (000)** · location `journald` · decoder `sshd`.
 
+<details>
+<summary>Figures 1–3 · SSH service and collection settings</summary>
+
 ![The Ubuntu SSH service was running.](evidence/01-ssh-service.png)
 
 *Figure 1. The Ubuntu SSH service was running.*
@@ -50,17 +53,27 @@ Reporter **ubantu (000)** · location `journald` · decoder `sshd`.
 
 *Figure 3. The file input appears in ossec.conf alongside recent authentication activity.*
 
-## 6. Controlled Attack Simulation
+</details>
+
+## 6. Controlled Lab Test
 
 The operator recorded rejected sessions for an invalid account and the lab account. Review the saved denial and journal together. The exercise can be audited without another login attempt.
 
+<details>
+<summary>Figure 4 · Client session with the global IPv6 address redacted</summary>
+
 ![The client session ends in a denial.](evidence/04-client-session.png)
 
-*Figure 4. The client session ends in a denial.*
+*Figure 4. The client session ends in a denial. The global IPv6 address is redacted in this public copy.*
+
+</details>
 
 ## 7. Initial Alert Detection
 
-Clear `agent.id:004`. Select all agents and search `rule.id:"5760"`. Six results become visible. Open the latest result and check its source location.
+The original search was pinned to Windows agent `004`. After I removed that filter and selected `manager.name:"ubantu"` with `rule.id:"5760"`, Wazuh displayed six results in the seven-day window ending December 12. The narrower query below isolates the local agent and Kali source.
+
+<details>
+<summary>Figures 5–6 · Journal entries and six dashboard results</summary>
 
 ![The journal distinguishes invalid and existing account sessions.](evidence/05-journal-failures.png)
 
@@ -70,17 +83,19 @@ Clear `agent.id:004`. Select all agents and search `rule.id:"5760"`. Six results
 
 *Figure 6. The corrected filter returns six documents.*
 
+</details>
+
 ## 8. Alert Triage
 
-Focused search for the captured window in `wazuh-alerts-*`
+Use the following query in `wazuh-alerts-*` for the recorded time window.
 
 ```text
 agent.id:"000" AND rule.id:"5760" AND data.srcip:"10.39.148.10"
 ```
 
-The captured journal contains nine visible failed-password lines across three processes. The accompanying PAM summaries describe failures already represented in those sessions. The six dashboard rows are a different population. They appear in pairs at approximately 10:01:45, 10:01:51 and 10:01:55 IST. The raw journal uses 04:31:50 for the middle password failure. Allow for collection timing when comparing these records.
+The journal shows nine failed-password messages across three SSH processes. Six messages name the invalid username. The remaining three refer to the lab account `ubantu`. The PAM summaries refer to failures within those sessions, so adding them to the total would overcount attempts.
 
-The first filter selected the Windows endpoint. After clearing that scope, the successful screenshot uses manager.name ubantu, a seven-day window and rule 5760. Inspect all six locations and full messages before concluding there were three dual-ingested events. The expanded sample establishes one journal source. The earlier invalid-user lines should be reviewed under a broader SSH search such as `rule.groups:sshd`.
+The six dashboard results appear in pairs around 10:01:45, 10:01:51 and 10:01:55 IST. The middle journal entry is timestamped 04:31:50 UTC (10:01:50 IST). Collection timing could explain the small offset. To determine whether the pairs represent duplicate records, compare each original message and source location. Search `rule.groups:sshd` separately for the invalid-user events.
 
 ![The selected journal record contains the source, account and rule.](evidence/07-journald-detail.png)
 
@@ -88,23 +103,17 @@ The first filter selected the Windows endpoint. After clearing that scope, the s
 
 ## 9. Technical Investigation
 
-### 9.1 Source IP analysis
+| Check | Evidence |
+|---|---|
+| Client | The source address `10.39.148.10` matched the Kali workstation in the lab inventory. |
+| Reporter | The Ubuntu manager collected this event locally as agent `000`. Filtering on Windows agent `004` excluded it. |
+| Account | The journal distinguishes the invalid username `invaliduser_soc_test` from the existing account `ubantu`. |
 
-The client address agrees with Kali inventory.
-
-### 9.2 Destination host analysis
-
-The target is Ubuntu, so the Windows filter excludes it.
-
-### 9.3 Targeted account analysis
-
-Separate invaliduser_soc_test from ubantu before counting.
-
-### 9.4 Authentication log analysis
+### Authentication log analysis
 
 1. Confirm the SSH service and inspect the time-bounded journal on the Ubuntu guest.
 2. Compare journal messages with any retained authentication file. A text search can skip files containing binary bytes. Check the source before concluding that collection failed.
-3. In Threat Hunting, remove the pinned Windows filter, select all agents or 000, and verify the date. Start with rule 5760 alone to reproduce the six-hit view.
+3. In Threat Hunting, remove the pinned Windows filter, select all agents or 000, and verify the date. Match the captured manager, date range and rule when comparing counts.
 
 ```bash
 sudo systemctl is-active ssh
@@ -112,23 +121,26 @@ sudo journalctl -u ssh --utc --since "2026-12-12 04:30:00 UTC" \
   --until "2026-12-12 04:34:00 UTC" -g 'Failed password|Accepted|Invalid user'
 ```
 
-### 9.5 Wazuh alert analysis
+### Wazuh alert analysis
 
-At 04:31:55 UTC, sshd-session PID 7207 recorded a failed password for `ubantu` from 10.39.148.10 port 45044. The initial plan referenced an invalid username and rules 5710 or 5716. The indexed record names an existing lab account and ends at 5760.
+At 04:31:55 UTC, sshd-session PID 7207 recorded a failed password for `ubantu` from 10.39.148.10 port 45044. The initial plan referenced an invalid username and rules 5710 or 5716. The saved alert names the existing lab account and matches rule 5760.
 
-### 9.6 Event correlation
+### Event correlation
 
-The event belongs to manager 000. Filtering on agent 004 excluded it even though the index contained results. Compare source time, account, process, port and location before counting distinct attempts. T1110.001 and T1021.004 are alert annotations. This record establishes neither a successful login nor lateral movement.
+The manager recorded the event under local agent `000`. The pinned Windows filter excluded it from the search. Compare source time, account, process, port and location before counting distinct attempts. T1110.001 and T1021.004 are alert annotations. This record establishes neither a successful login nor lateral movement.
 
-**Selected fields from the archived document**
+<details>
+<summary>View the saved alert excerpt</summary>
 
 ```text
 Dec 12 04:31:55 ubantu sshd-session[7207]: Failed password for ubantu from 10.39.148.10 port 45044 ssh2
 ```
 
+</details>
+
 ## 10. Incident Timeline
 
-UTC unless specified. Undated entries refer to the alert date.
+Times are in UTC on December 12, 2026 unless otherwise marked.
 
 | Time | Observation | Interpretation |
 |---|---|---|
@@ -142,8 +154,6 @@ UTC unless specified. Undated entries refer to the alert date.
 
 10.39.148.10 · destination account ubantu · PID 7207 · port 45044 · sshd-session
 
-These are lab correlation values. Do not add them to a blocklist.
-
 ## 12. Detection Rule Analysis
 
 The final rule 5760 describes an authentication failure. The raw message identifies the account. Rules 5710 and 5716 in the original plan are insufficient search filters for this sample.
@@ -156,7 +166,7 @@ T1110.001 and T1021.004 appear in the alert. Password rejection is consistent wi
 
 ## 14. False Positive Assessment
 
-An outdated service credential or typing error can cause repeated failures. Check session ownership and nearby successes. This test met the detector condition as intended.
+An outdated service credential or typing error can cause repeated failures. Check session ownership and nearby successes.
 
 ## 15. Impact Assessment
 
@@ -178,7 +188,7 @@ Validate the target account and original timestamps before using a dashboard cou
 
 ## 19. Final Investigation Conclusion
 
-The journal and Wazuh agree on the selected rejection. Close the exercise and retain a duplicate-input follow-up. The supplied evidence does not establish successful compromise.
+The journal and the saved Wazuh alert identify the same failed login. I closed the authorized test and left the relationship between the six indexed records and the underlying attempts unresolved.
 
 ## 20. References
 

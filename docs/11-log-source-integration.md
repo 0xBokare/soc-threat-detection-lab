@@ -26,14 +26,14 @@ When both inputs are required, retain source locations and group matching record
 
 ## Real-time integrity monitoring
 
-In the existing `syscheck` section keep monitoring enabled, `scan_on_start` and `alert_new_files` set to `yes`, and retain the 43200-second scan. Replace the original combined directory entry with these entries. Preserve the separate boot and system paths and review existing exclusions.
+In the existing `syscheck` section, keep monitoring enabled. Retain `scan_on_start` and `alert_new_files` set to `yes` and the 43,200-second scan interval. Replace the original combined directory entry with these entries. Preserve the separate boot and system paths and review existing exclusions.
 
 ```xml
 <directories realtime="yes">/etc</directories>
 <directories>/usr/bin,/usr/sbin</directories>
 ```
 
-For a smaller test scope use a dedicated existing lab directory and adjust the case query. Consult [FIM settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/basic-settings.html).
+For a smaller test scope, use a dedicated existing lab directory and adjust the case query. Consult [FIM settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/basic-settings.html).
 
 ## Validate and recover
 

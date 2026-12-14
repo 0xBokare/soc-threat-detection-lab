@@ -12,7 +12,7 @@ A pass requires a recorded positive event with the expected behavior and corresp
 | [004 File integrity monitoring](../investigations/04-file-integrity-monitoring/README.md) | 554 | Record a real-time file addition | 554 · added, digest matched | [JSON](../investigations/04-file-integrity-monitoring/logs/alert.json) · [Screen](../investigations/04-file-integrity-monitoring/evidence/09-file-details.png) | PASS |
 | [005 Custom SSH detection](../investigations/05-custom-detection/README.md) | 100200 | Raise level 10 for the designated source | 100200 · source matched | [JSON](../investigations/05-custom-detection/logs/alert.json) · [Screen](../investigations/05-custom-detection/evidence/04-custom-detail.png) | PASS |
 
-**5 of 5 recorded positive checks passed.** The SSH baseline confirms an authentication failure under 5760. The plan’s candidate IDs were not acceptance criteria. The real-time change test covers addition only.
+**All five recorded positive checks passed.** The SSH baseline confirmed a rejected login under rule 5760. The file integrity test confirmed only the addition of the marker file.
 
 ## Additional tests
 
@@ -24,6 +24,6 @@ A pass requires a recorded positive event with the expected behavior and corresp
 | FIM | In a disposable directory observe separate changes and deletion. Capture action and actor evidence independently. | Not run or not retained |
 | Custom rule | Run offline controls. Export both records and compare original messages before counting. | Not run or not retained |
 
-The two manager timestamps in case 005 count as one test. None of the five follow-ups enters the denominator. No false-positive rate, recall or response-time metric can be derived.
+Case 005 counts as one test even though the manager recorded two alerts. The five follow-up controls remain outside the pass count. These results cannot establish a false positive rate, recall or response time.
 
 For offline integrity checks, run `python3 validation/check_evidence.py` at the repository root. It validates archived fields, hashes, links and rule extracts. Native Wazuh and Suricata tests remain distinct.

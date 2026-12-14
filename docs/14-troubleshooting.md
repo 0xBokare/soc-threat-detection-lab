@@ -2,13 +2,21 @@
 
 # 14 · Troubleshooting
 
-The recovery evidence shows the state reached. A later working screen cannot establish which change fixed a previous failure. Commands below are diagnostic checks for a recurrence. Use retained logs for historical dates.
+The links below pair symptoms with diagnostic checks and the evidence available after recovery. When the exact repair is unknown, the entry says so. Use archived logs for historical dates.
+
+| Area | Symptom |
+|---|---|
+| Services | [Manager timeout](#1-manager-startup-timeout) · [Dashboard unavailable](#2-dashboard-server-not-ready) |
+| Network | [Missing Suricata alerts](#3-suricata-alerts-missing) · [Invalid EVE JSON](#4-invalid-eve-json) |
+| Windows | [Missing Sysmon records](#5-sysmon-records-missing) · [Agent connectivity](#6-agent-connectivity-and-identity) |
+| SSH | [Empty search](#7-dashboard-shows-zero-ssh-hits) · [Duplicate alerts](#8-custom-rule-selection-and-duplicate-alerts) · [Check the index](#read-only-index-cross-check) |
+| Files | [Missing file integrity alert](#9-missing-fim-alert) |
 
 ## 1. Manager startup timeout
 
 **Symptom** — systemd reported a timed-out start while processes remained visible.
 
-**Root cause** — Unconfirmed. The earlier assistant warned about host compatibility and skipped capacity checks. The later status shows a service override, but its content is unknown.
+**Root cause** — Unconfirmed. The Wazuh installation assistant warned about operating system compatibility and skipped hardware checks. The later status shows a service override, but its content is unknown.
 
 ```bash
 systemctl status wazuh-manager --no-pager
@@ -29,7 +37,7 @@ df -h /
 **Root cause** — Unconfirmed. The archive cannot distinguish delayed indexer readiness from a certificate or dashboard dependency issue.
 
 ```bash
-systemctl is-active wazuh-indexer wazuh-dashboard filebeat
+systemctl status wazuh-indexer wazuh-dashboard filebeat --no-pager
 sudo journalctl -u wazuh-indexer -u wazuh-dashboard -n 60
 sudo filebeat test output
 ```
@@ -117,7 +125,7 @@ sudo jq -c 'select(.rule.id=="5760") | [.timestamp,.agent.id,.location]' /var/os
 
 **Symptom** — The baseline ended at 5760, but the new rule used 5716. One denial yielded two custom records.
 
-**Root cause** — The XML confirms the parent condition. Overlapping journal and file collection is likely, but the second location is unverified.
+**Root cause** — The two cases used different source records. The custom rule explicitly requires parent 5716. Overlapping journal and file collection could explain the paired alerts, but the second location is unverified.
 
 ```bash
 sudo /var/ossec/bin/wazuh-analysisd -t
@@ -144,7 +152,7 @@ sudo grep -F "/etc/soc-fim-new-test.txt" /var/ossec/logs/alerts/alerts.json | ta
 
 **Prevention** — Check baseline completion, directory scope, exclusions and event type before repeating the test.
 
-### Read-only index cross-check
+## Read-only index cross-check
 
 In an authorized indexer Dev Tools console, restrict the query to the recorded date. This reproduces the SSH investigation’s index check if the historical index still exists.
 

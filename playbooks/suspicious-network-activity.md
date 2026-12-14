@@ -2,7 +2,7 @@
 
 # Unexpected ICMP activity
 
-**Use when** — an unfamiliar sender or unusual destination spread. This is a proposed response guide. No operational containment is claimed.
+Use this playbook for ICMP traffic from an unfamiliar sender or requests to an unusual number of hosts. The steps are recommendations for an authorized response. The lab did not test containment.
 
 ## 1. Preserve evidence
 

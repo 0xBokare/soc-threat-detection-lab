@@ -39,10 +39,9 @@ The central services share CPU, memory and disk. One VM outage interrupts collec
 
 [VirtualBox inventory](../screenshots/01-infrastructure/01-virtualbox-lab.png) · [Initial dashboard](../screenshots/02-wazuh/03-first-overview.png)
 
+## Agent inventory and service ports
 
-## What the inventory actually established
-
-The initial drawing proposed a second Linux endpoint. The [manager listing](../investigations/04-file-integrity-monitoring/evidence/03-agent-inventory.png) shows 000 as Active/Local and 004 as Active. Ubuntu supplied Linux telemetry locally. A separate remote Linux agent is outside the demonstrated build. The browser runs on Kali while the dashboard service runs on Ubuntu.
+The [manager listing](../investigations/04-file-integrity-monitoring/evidence/03-agent-inventory.png) shows 000 as Active/Local and 004 as Active. Ubuntu supplied Linux telemetry locally. A separate remote Linux agent is outside the demonstrated build. The browser runs on Kali while the dashboard service runs on Ubuntu.
 
 | Initiator | Destination | Purpose | Evidence or test |
 |---|---|---|---|

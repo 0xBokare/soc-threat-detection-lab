@@ -11,3 +11,5 @@
 | Custom rule | The different-source control and second location are missing. | Run offline controls. Export both records and compare original messages before counting. |
 
 Prioritize the SSH source overlap before adding thresholds. The archived tests do not measure recall, specificity, production volume, detection latency or response effectiveness.
+
+[Review test results](detection-test-matrix.md) · [Compare SSH records](../demo/README.md) · [Read the improvement plan](../docs/15-limitations-and-improvements.md)

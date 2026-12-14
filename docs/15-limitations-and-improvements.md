@@ -4,7 +4,7 @@
 
 ## What the archive can support
 
-The scope is one manager and one enrolled Windows endpoint. The service, dashboard and sensor share an Ubuntu VM. A VM outage interrupts several stages together. The bridged sensor observed traffic directed to Ubuntu. No mirror port, full network capture or independent collector is documented.
+The scope is one manager and one enrolled Windows endpoint. The Wazuh manager, indexer, dashboard and Suricata sensor share an Ubuntu VM. A VM outage interrupts several stages together. The bridged sensor observed traffic directed to Ubuntu. No mirror port, full network capture or independent collector is documented.
 
 ## Improvement order
 
@@ -15,7 +15,7 @@ The scope is one manager and one enrolled Windows endpoint. The service, dashboa
 
 ## Publication boundary
 
-The repository retains private lab addresses, host labels, process identifiers and timestamps to support correlation. The plaintext password, installation archive, raw backup notes and five captures displaying global addresses or hardware identifiers are excluded. The original concept diagram was replaced with the verified inventory. Review screenshot contents again if using a different publication policy.
+The public evidence retains private lab addresses, host labels, process identifiers and timestamps so readers can correlate records. Credentials, the installer archive and raw backup notes are excluded. The [setup index](../screenshots/README.md) summarizes five network captures that contain global addresses or hardware identifiers. The [SSH client screenshot](../investigations/02-ssh-authentication-failures/evidence/04-client-session.png) masks the global IPv6 address. The [evidence manifest](../validation/evidence-manifest.csv) records the SHA-256 hash of that redacted copy.
 
 ---
 

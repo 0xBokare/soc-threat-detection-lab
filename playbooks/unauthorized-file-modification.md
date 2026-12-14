@@ -2,7 +2,7 @@
 
 # Unauthorized file change
 
-**Use when** — an unexpected addition, modification or deletion in a monitored directory. This is a proposed response guide. No operational containment is claimed.
+Use this playbook for an unexpected file addition, modification or deletion in a monitored directory. The steps are recommendations for an authorized response. The lab did not test containment.
 
 ## 1. Preserve evidence
 

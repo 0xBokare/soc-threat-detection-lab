@@ -1,0 +1,4 @@
+# Preserve the bytes used by the evidence manifest on every platform.
+investigations/*/logs/alert.json text eol=lf
+*.png binary
+*.pdf binary

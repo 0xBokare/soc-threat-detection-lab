@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-An elevated PowerShell session started a second instance to print a known marker. The matching command line and process identifiers tie the alert to the Windows test.
+Sysmon recorded an elevated PowerShell session launching a second PowerShell process. The process GUID and command line in Wazuh match the authorized test. A separate, higher-priority result came from an earlier event.
 
 ## 2. Incident Information
 
@@ -30,9 +30,14 @@ Can the analyst identify the specific child process when several Windows PowerSh
 
 Windows-10-SOC-Endpoint was active in Lab-1 as agent 004. An existing elevated PowerShell window was the parent.
 
+<details>
+<summary>Figure 1 · Windows agent status</summary>
+
 ![Agent 004 is active on the Windows endpoint.](evidence/01-agent-summary.png)
 
 *Figure 1. Agent 004 is active on the Windows endpoint.*
+
+</details>
 
 ## 5. Relevant Log Sources
 
@@ -40,9 +45,12 @@ Sysmon Operational records process creation. Windows EventChannel preserves comm
 
 Reporter **Windows-10-SOC-Endpoint (004)** · location `EventChannel` · decoder `windows_eventchannel`.
 
-## 6. Controlled Attack Simulation
+## 6. Controlled Lab Test
 
 The analyst printed a unique string in a child PowerShell process. The output `SOC_SCENARIO_2_TEST_001` retains the original lab numbering.
+
+<details>
+<summary>Figures 2–3 · Test output and local Sysmon record</summary>
 
 ![The child prints the controlled test marker.](evidence/02-marker-command.png)
 
@@ -52,25 +60,32 @@ The analyst printed a unique string in a child PowerShell process. The output `S
 
 *Figure 3. Local Event ID 1 includes the child and parent identifiers.*
 
+</details>
+
 ## 7. Initial Alert Detection
 
 Search `data.win.system.eventID:1` under 004. Select rule 92027 by its marker and event time. The earlier higher-level event has a different timestamp.
+
+<details>
+<summary>Figure 4 · Two PowerShell results with different rule IDs</summary>
 
 ![The result list distinguishes rules 92027 and 100503.](evidence/04-process-results.png)
 
 *Figure 4. The result list distinguishes rules 92027 and 100503.*
 
+</details>
+
 ## 8. Alert Triage
 
-Focused search for the captured window in `wazuh-alerts-*`
+Use the following query in `wazuh-alerts-*` for the recorded time window.
 
 ```text
 agent.id:"004" AND data.win.system.eventID:"1" AND rule.id:"92027"
 ```
 
-The December 9 inventory showed build 19045.2965. On December 12 the dashboard showed 19045.6456 with 82 critical and 2,118 high vulnerability entries. Those figures deserve a separate patch review. Updating the displayed inventory does not establish that a specific patch was deployed, and the counts have no demonstrated causal link to this PowerShell run.
+The December 9 inventory showed Windows build `19045.2965`. On December 12, the dashboard reported `19045.6456` and listed 82 critical and 2,118 high-severity findings. Review that change separately. The inventory cannot explain the PowerShell event or confirm which patches were installed.
 
-Start with `data.win.system.eventID:1` under 004 and confirm the two rows. Expand the newer row. Compare `data.win.eventdata.processGuid`, `parentProcessGuid` and `commandLine` to Event Viewer. The event’s system process ID 2036 describes the provider context. Use the eventdata process ID 7396 for the child. The captured MD5 describes the executable, so identical binaries can have different command lines.
+The broader search for `data.win.system.eventID:1` on agent `004` returned two rows. The rule filter above selects the newer result. Compare `data.win.eventdata.processGuid`, `parentProcessGuid` and `commandLine` to Event Viewer. `data.win.system.processID` is the provider PID (`2036`). The child PID is `7396` in `data.win.eventdata.processId`. The captured MD5 describes the executable, so identical binaries can have different command lines.
 
 ![The command line matches the controlled marker.](evidence/05-process-details.png)
 
@@ -78,19 +93,13 @@ Start with `data.win.system.eventID:1` under 004 and confirm the two rows. Expan
 
 ## 9. Technical Investigation
 
-### 9.1 Endpoint identity
+| Check | Evidence |
+|---|---|
+| Endpoint | Wazuh agent `004` reported the event from `Windows-10-SOC-Endpoint`. Sysmon recorded the shorter computer name `Windows-10-SOC-`. |
+| Process chain | PowerShell PID `7380` started PowerShell PID `7396`. The child ran with high integrity. |
+| Command | The child printed `SOC_SCENARIO_2_TEST_001` with `Write-Output`. |
 
-Agent 004 and the computer label identify the Windows guest.
-
-### 9.2 Parent and child
-
-Parent and child images both resolve to powershell.exe.
-
-### 9.3 Command-line context
-
-The elevated command prints only the marker.
-
-### 9.4 Sysmon inspection
+### Sysmon inspection
 
 1. Check that Windows-10-SOC-Endpoint is active. Record agent ID 004 separately from the Windows computer name.
 2. In an existing PowerShell window, launch the marker process. Running the command from a different shell changes the parent and can change the final rule.
@@ -108,15 +117,16 @@ Get-WinEvent -FilterHashtable @{
 
 The marker retains the original scenario number. The portfolio lists PowerShell as investigation 003.
 
-### 9.5 Wazuh alert
+### Wazuh alert
 
 Sysmon record 50 gives the creation time as 03:58:51.539 UTC. Parent PID 7380 launched PID 7396 with high integrity. Both images resolve to Windows PowerShell. The child GUID is `{05dc264b-c67b-6b1c-1202-000000001300}`. Use this GUID when following descendants because Windows can reuse a PID.
 
-### 9.6 Process correlation
+### Process correlation
 
 The Wazuh timestamp follows process creation by 2.889 seconds. This difference includes any clock offset and does not measure dashboard latency. Rule 92027 describes the nested interpreter. The marker identifies this specific run. ATT&CK T1059.001 describes the execution mechanism.
 
-**Selected fields from the archived document**
+<details>
+<summary>View the saved alert excerpt</summary>
 
 ```json
 {
@@ -127,9 +137,11 @@ The Wazuh timestamp follows process creation by 2.889 seconds. This difference i
 }
 ```
 
+</details>
+
 ## 10. Incident Timeline
 
-UTC unless specified. Undated entries refer to the alert date.
+Times are in UTC on December 12, 2026 unless otherwise marked.
 
 | Time | Observation | Interpretation |
 |---|---|---|
@@ -143,8 +155,6 @@ UTC unless specified. Undated entries refer to the alert date.
 
 Record 50 · parent 7380 → child 7396 · high integrity · Windows PowerShell · 004
 
-These are lab correlation values. Do not add them to a blocklist.
-
 ## 12. Detection Rule Analysis
 
 Rule 92027 describes a nested interpreter. The level-10 row 100503 was a separate result. Its XML and full command line are unavailable.
@@ -157,7 +167,7 @@ T1059.001 accurately describes the interpreter. The known Write-Output argument 
 
 ## 14. False Positive Assessment
 
-Administrative scripts commonly spawn child shells. Verify the parent, token, script provenance and arguments together. This test met the detector condition as intended.
+Administrative scripts commonly spawn child shells. Verify the parent, token, script provenance and arguments together.
 
 ## 15. Impact Assessment
 
@@ -179,7 +189,7 @@ Distinguish the Sysmon provider PID from the child PID. Prefer GUIDs for joins a
 
 ## 19. Final Investigation Conclusion
 
-The parent, child and marker agree across the captured views. Close as authorized PowerShell execution. The supplied evidence does not establish successful compromise.
+The matching GUID, parent process and command line identify the authorized run under rule 92027. The earlier level-10 alert remains a separate event.
 
 ## 20. References
 

@@ -1,4 +1,4 @@
-[Project index](../README.md#investigations) · [Dashboard queries](../threat-hunting/wazuh-dashboard-queries.md) · [Test results](../validation/detection-test-matrix.md)
+[Project index](../README.md#investigations) · [SSH walkthrough](../demo/README.md) · [Dashboard queries](../threat-hunting/wazuh-dashboard-queries.md) · [Test results](../validation/detection-test-matrix.md)
 
 # Investigation register
 
@@ -14,7 +14,7 @@ Open a case to review the investigation. Each JSON link opens one saved Wazuh al
 
 ## Reading the evidence
 
-- **Time zones.** The dashboard uses IST (UTC+05:30). The case timelines use UTC.
+- **Time zones.** The captured dashboard used India Standard Time (UTC+05:30). Case timelines use UTC unless marked otherwise.
 - **Case numbers.** The SSH and PowerShell cases changed order after testing. The PowerShell marker retains the original scenario number 2.
 - **Alert counts.** Each JSON file contains a single reformatted document from the lab notes. The full set of source records is unavailable. In case 005 the source of the second alert remains unverified.
 

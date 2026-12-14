@@ -2,13 +2,13 @@
 
 # 01 · Project overview
 
-The build began on December 6 with Kali Linux already installed on the physical workstation. Windows was installed first, followed by Ubuntu Server. By December 9 the dashboard showed an active Windows agent. December 10–11 covered Sysmon and collection checks. The five formal cases followed on December 12–14.
+I built the lab on a physical Kali Linux workstation between December 6 and 14, 2026. I installed Windows first, then Ubuntu Server. The Windows agent connected to Wazuh on December 9. After verifying Sysmon and log collection on December 10–11, I investigated five controlled tests on December 12–14.
 
-**How to read this guide.** Captured values describe this lab. The instructions for choosing media, allocating disks and stepping through installer screens are a reproducible procedure. The archive starts with configured VMs and contains no ISO checksums or screenshots of every installer choice. The original Windows disk size, product key, partition layout and ISO filenames are unknown.
+The chapters group the build by task. Screenshots and saved alerts document what ran in the lab. The rebuild instructions also cover choices that the original notes did not capture, including installation media, storage allocation and partitioning.
 
 ## Reading paths
 
-For an interview, start with the [executive summary](../reports/executive-summary.md) and [case register](../investigations/README.md). For a rebuild, read requirements first. Chapter numbers organize by subject. The original Windows guest preceded Ubuntu.
+[Follow an investigation](../demo/README.md) · [Review all five cases](../investigations/README.md) · [Read the executive summary](../reports/executive-summary.md)
 
 | Chapter | Topic |
 |---|---|
@@ -43,7 +43,7 @@ The Wazuh stack and Windows agent ran **4.14.11**. The lab notes list **Suricata
 
 ![Nine stages from test to reporting](../architecture/detection-workflow.png)
 
-The first seven stages are supported by the five investigations. The eighth records response recommendations. No containment exercise was run. The last stage packages the findings and open questions.
+The five investigations document the first seven stages. Stage eight describes proposed response actions. Stage nine records the findings and open questions. The lab did not exercise containment.
 
 ## Design references
 

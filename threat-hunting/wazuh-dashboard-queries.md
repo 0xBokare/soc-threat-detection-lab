@@ -2,7 +2,7 @@
 
 # Wazuh dashboard queries
 
-Use DQL with `wazuh-alerts-*`. The first search in each section follows the captured scope or a broad equivalent. The second is a suggested refinement. A narrow result cannot establish the absence of other activity. Use the data view’s field filters if a field is unavailable in DQL.
+Use Dashboard Query Language (DQL) in the `wazuh-alerts-*` data view. The first query in each case establishes the search scope. The second narrows it using fields from the saved alert. If a field is unavailable in DQL, use the data view’s field filters. The timestamps below are in UTC.
 
 ## 1. ICMP network detection
 
@@ -16,7 +16,7 @@ rule.id:100005
 rule.id:"100005" AND data.alert.signature_id:"1000001" AND data.src_ip:"10.39.148.140"
 ```
 
-Use the dashboard overview only as a health check. Open Threat Hunting, remove the endpoint filter and start with `rule.id:100005`. The 42 hits include unrelated traffic. Count signatures inside the relevant time window. A rule ID shared by stream and ICMP events overstates the number of pings.
+Remove the Windows agent filter. The [original 24-hour search](../investigations/01-network-icmp-detection/evidence/04-icmp-results.png) returned 42 documents, including stream alerts. Use the signature ID and sender to isolate Windows echo requests. A ten-minute search may return fewer records.
 
 [Reference record](../investigations/01-network-icmp-detection/logs/alert.json)
 
@@ -32,7 +32,7 @@ rule.id:"5760"
 agent.id:"000" AND rule.id:"5760" AND data.srcip:"10.39.148.10"
 ```
 
-Clear `agent.id:004`. Select all agents and search `rule.id:"5760"`. Six results become visible. Open the latest result and check its source location. Validate the target account and original timestamps before using a dashboard count to set a threshold.
+Clear the Windows agent filter. The [original six-result view](../investigations/02-ssh-authentication-failures/evidence/06-six-results.png) used `manager.name:"ubantu"`, rule `5760` and a seven-day window. The second query narrows the search to the local agent and client address. Compare the message, account, original time, PID and port before counting distinct attempts.
 
 [Reference record](../investigations/02-ssh-authentication-failures/logs/alert.json)
 

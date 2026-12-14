@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-Wazuh reported the new test file immediately through real-time monitoring. The captured digest matches the exact marker text with one trailing newline.
+Wazuh recorded the addition of a 47-byte marker file under `/etc` in real-time mode. Its SHA-256 digest matched the expected content, including the trailing newline. The file timestamp has only second precision, so the exact detection delay is unknown.
 
 ## 2. Incident Information
 
@@ -30,6 +30,9 @@ Did the manager observe a new file in real time and did its content match the te
 
 The monitored host was the Ubuntu manager, ID 000. Windows enrollment was a health check only.
 
+<details>
+<summary>Figures 1–5 · Original policy, service status, backup and updated policy</summary>
+
 ![The original schedule was 43,200 seconds.](evidence/01-scheduled-policy.png)
 
 *Figure 1. The original schedule was 43,200 seconds.*
@@ -46,9 +49,11 @@ The monitored host was the Ubuntu manager, ID 000. Windows enrollment was a heal
 
 *Figure 4. The operator preserved the previous configuration.*
 
-![The service remained active after the real-time change.](evidence/05-realtime-policy.png)
+![The manager was active after the restart.](evidence/05-realtime-policy.png)
 
-*Figure 5. The service remained active after the real-time change.*
+*Figure 5. The manager was active after the restart.*
+
+</details>
 
 ## 5. Relevant Log Sources
 
@@ -56,17 +61,25 @@ Syscheck records baseline and real-time changes. The file listing confirms size 
 
 Reporter **ubantu (000)** · location `syscheck` · decoder `syscheck_new_entry`.
 
-## 6. Controlled Attack Simulation
+## 6. Controlled Lab Test
 
 The operator wrote a single test marker to `/etc/soc-fim-new-test.txt`. The listing shows 47 bytes including the trailing newline.
+
+<details>
+<summary>Figure 6 · Marker file and byte count</summary>
 
 ![The marker file is 47 bytes long.](evidence/06-create-marker.png)
 
 *Figure 6. The marker file is 47 bytes long.*
 
+</details>
+
 ## 7. Initial Alert Detection
 
 Search for the full path under 000 and locate rule 554 among neighboring sudo records. Open the document to confirm the action.
+
+<details>
+<summary>Figures 7–8 · Local alert and dashboard result</summary>
 
 ![The manager emitted rule 554.](evidence/07-local-alert.png)
 
@@ -76,15 +89,17 @@ Search for the full path under 000 and locate rule 554 among neighboring sudo re
 
 *Figure 8. The dashboard lists file addition alongside sudo activity.*
 
+</details>
+
 ## 8. Alert Triage
 
-Focused search for the captured window in `wazuh-alerts-*`
+Use the following query in `wazuh-alerts-*` for the recorded time window.
 
 ```text
 agent.id:"000" AND rule.id:"554" AND syscheck.path:"/etc/soc-fim-new-test.txt"
 ```
 
-The initial policy had monitoring enabled, startup scan enabled, alerts for new files enabled and auto-ignore disabled. Line 148 initially combined /etc with /usr/bin and /usr/sbin. The revised configuration shows the real-time attribute on /etc alone. Existing scheduled paths and ignore entries remain relevant when interpreting a missing alert.
+The original policy scanned `/etc`, `/usr/bin` and `/usr/sbin` on startup and every 12 hours. It enabled alerts for new files and disabled auto-ignore. The revised policy added real-time monitoring to `/etc` while retaining the scheduled checks.
 
 The captured dashboard also shows level-3 rule 5402 for successful sudo activity. These rows provide administrative context. Expand the level-5 event and confirm `syscheck.event` and the exact path. The file’s mtime has only second precision, so it cannot support a precise millisecond detection latency calculation.
 
@@ -94,19 +109,13 @@ The captured dashboard also shows level-3 rule 5402 for successful sudo activity
 
 ## 9. Technical Investigation
 
-### 9.1 Monitored host
+| Check | Evidence |
+|---|---|
+| Reporter | Agent `000` monitors the Ubuntu manager locally. |
+| Directory | The revised policy watches `/etc` in real time and retains scheduled checks for `/usr/bin` and `/usr/sbin`. |
+| File | `/etc/soc-fim-new-test.txt` contained the test string and one trailing newline. |
 
-The local manager supplied the file event.
-
-### 9.2 Protected directory
-
-The policy separated /etc from scheduled binary directories.
-
-### 9.3 File identity
-
-The digest check below includes a newline.
-
-### 9.4 Digest and manager inspection
+### Digest and manager inspection
 
 1. Inspect the existing Syscheck policy. The scheduled frequency was 43,200 seconds. Record manager health and save a backup before separating `/etc` from the scheduled paths.
 2. Follow the [configuration guide](../../docs/11-log-source-integration.md). Confirm the manager is active and the real-time watch has initialized.
@@ -119,15 +128,16 @@ sudo jq -c 'select(.syscheck.path=="/etc/soc-fim-new-test.txt") |
    digest:.syscheck.sha256_after}' /var/ossec/logs/alerts/alerts.json
 ```
 
-### 9.5 Wazuh alert
+### Wazuh alert
 
 The event type is `added`, mode `realtime`, owner and group `root`, permissions `rw-r--r--`, size 47 bytes and inode 401141. The expected SHA-256 is `8fc3c799c69cec3c21272d2243cd614e214a296dc2a9019867923f8b690d7524`. A shorter path in an early search omitted `-new` and would miss this event.
 
-### 9.6 Change correlation
+### Change correlation
 
-The digest corroborates the content described in the notes. Ownership alone cannot identify the creating process or operator. Only the addition is evidenced here. Modification, deletion and actor attribution require separate evidence.
+The digest matches the exact bytes shown above. The recorded owner is `root`, but identifying the process or operator that wrote the file would require audit data.
 
-**Selected fields from the archived document**
+<details>
+<summary>View the saved alert excerpt</summary>
 
 ```json
 {
@@ -148,9 +158,11 @@ The digest corroborates the content described in the notes. Ownership alone cann
 }
 ```
 
+</details>
+
 ## 10. Incident Timeline
 
-UTC unless specified. Undated entries refer to the alert date.
+Times are in UTC on December 13, 2026 unless otherwise marked.
 
 | Time | Observation | Interpretation |
 |---|---|---|
@@ -164,8 +176,6 @@ UTC unless specified. Undated entries refer to the alert date.
 
 /etc/soc-fim-new-test.txt · root:root · inode 401141 · 47 bytes · realtime · added
 
-These are lab correlation values. Do not add them to a blocklist.
-
 ## 12. Detection Rule Analysis
 
 The exported record identifies 554 for a new entry. Compare with a separate modification test before claiming overwrite coverage.
@@ -178,7 +188,7 @@ No technique assigned. The object was an inert test marker. The addition alone c
 
 ## 14. False Positive Assessment
 
-Legitimate package changes can add files under /etc. Check the change ticket and package transaction history. This test met the detector condition as intended.
+Legitimate package changes can add files under /etc. Check the change ticket and package transaction history.
 
 ## 15. Impact Assessment
 
@@ -192,7 +202,7 @@ For an unexplained addition, preserve metadata and compare the path with change 
 
 ## 17. Detection Limitations
 
-Neither who-data attribution nor subsequent modification or deletion is captured. Ownership alone cannot identify the writer.
+The archive contains no writer audit record or evidence of later modification or deletion.
 
 ## 18. Lessons Learned
 
@@ -200,7 +210,7 @@ Preserve the exact path, mode and digest. Recalculate the expected bytes before 
 
 ## 19. Final Investigation Conclusion
 
-Real-time addition monitoring worked for the selected file. Keep modification and deletion coverage open for separate tests. The supplied evidence does not establish successful compromise.
+Rule 554 recorded the new file and the expected digest. This exercise verified file addition. Modification, deletion and attribution to a process still require separate evidence.
 
 ## 20. References
 

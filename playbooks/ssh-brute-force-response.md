@@ -2,7 +2,7 @@
 
 # Suspected SSH password guessing
 
-**Use when** — unexpected rejected logins or a success following repeated failures. This is a proposed response guide. No operational containment is claimed.
+Use this playbook for unexpected SSH rejections or an accepted session after repeated failures. The steps are recommendations for an authorized response. The lab did not test containment.
 
 ## 1. Preserve evidence
 

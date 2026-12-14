@@ -16,7 +16,7 @@ VBoxManage list hostinfo
 ```
 
 2. If VirtualBox is absent, use the [Kali VirtualBox host guide](https://www.kali.org/docs/virtualization/install-virtualbox-host/). Confirm hardware virtualization is available in firmware. If the driver fails after a kernel update, compare `uname -r` with the installed kernel headers and verify `lsmod | grep vboxdrv` before troubleshooting guest networking.
-3. Obtain licensed [Windows installation media](https://www.microsoft.com/en-in/software-download/windows10ISO) and the [Ubuntu Server AMD64 ISO](https://ubuntu.com/download/server). The captured Windows system is Windows 10 Home, build 19045.2965. Standard Windows 10 support ended in October 2025. Keep that historical guest isolated for reproduction, or choose a maintained Windows release for a fresh deployment. Choose an Ubuntu LTS release listed by the Wazuh assistant, such as 24.04 LTS.
+3. Obtain licensed [Windows installation media](https://www.microsoft.com/en-in/software-download/windows10ISO) and the [Ubuntu Server AMD64 ISO](https://ubuntu.com/download/server). The December 9 inventory shows Windows 10 Home build 19045.2965. The [December 12 inventory](../investigations/03-powershell-execution/evidence/01-agent-summary.png) shows build 19045.6456. Standard Windows 10 support ended in October 2025. Keep that historical guest isolated for reproduction, or choose a maintained Windows release for a fresh deployment. Choose an Ubuntu LTS release listed by the Wazuh assistant, such as 24.04 LTS.
 4. On Kali, compare each downloaded image with the publisher's verified SHA-256 value for the exact release, edition, language and architecture. Retain a record of the download URL, image name, digest and verification date. A locally computed hash by itself cannot establish authenticity. Follow [Ubuntu’s image verification procedure](https://ubuntu.com/tutorials/how-to-verify-ubuntu).
 
 ```bash
@@ -24,7 +24,7 @@ cd "$HOME/Downloads"
 sha256sum -- *.iso
 ```
 
-### Resource choices
+## Resource choices
 
 | Item | Evidence | Rebuild decision |
 |---|---|---|

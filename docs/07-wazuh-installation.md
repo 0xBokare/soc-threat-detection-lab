@@ -2,7 +2,7 @@
 
 # 07 · Wazuh installation
 
-### What happened on December 9
+## Recorded installation on December 9
 
 The operator consulted the [4.14 quickstart screenshot](../screenshots/02-wazuh/01-quickstart-414.png) and launched the all-in-one assistant with `-a -i`. The log explicitly says the OS was outside its recommended list and hardware checks were ignored. The rebuild command below omits the override. Resolve compatibility and capacity warnings before repeating the installation.
 
@@ -16,8 +16,9 @@ The operator consulted the [4.14 quickstart screenshot](../screenshots/02-wazuh/
 | 01:32:33–01:33:18 | Indexer installed and started | Check service status and indexer logs |
 | 01:33:25 | Indexer security initialized and manager installation begins | The capture ends here. Later dashboard and endpoint records establish that the system subsequently worked |
 
+## Rebuild on a supported host
 
-On a supported Ubuntu release, use the vendor quickstart for the chosen release. For the 4.14 branch, download the installer from the release channel, verify its origin and review it before execution.
+Check the [Wazuh quickstart](https://documentation.wazuh.com/current/quickstart.html) for the supported operating systems and resource requirements. For the 4.14 branch, download the installer from the release channel, verify its origin and review it before execution.
 
 ```bash
 umask 077
@@ -27,16 +28,19 @@ less wazuh-install.sh
 sudo bash wazuh-install.sh -a
 ```
 
-Store generated credentials and the installer archive privately. Restrict access to the dashboard, trust the correct certificate and sign in using the configured hostname. Verify the following services individually if any line reports a failure.
+Store generated credentials and the installer archive privately. Restrict access to the dashboard, trust the correct certificate and sign in using the configured hostname. Verify that each of the four services reports `active`. A single successful exit code from a check of multiple services can mask an inactive component.
 
 ```bash
-systemctl is-active wazuh-manager wazuh-indexer filebeat wazuh-dashboard
+for service in wazuh-manager wazuh-indexer filebeat wazuh-dashboard; do
+  printf '%s  ' "$service"
+  systemctl is-active "$service"
+done
 sudo /var/ossec/bin/wazuh-control info
 sudo filebeat test output
 sudo /var/ossec/bin/agent_control -l
 ```
 
-Expect the local server as 000. If the dashboard is still initializing, check indexer health and `sudo journalctl -u wazuh-dashboard -u wazuh-indexer -n 60`. Confirm available disk and memory before restarting services.
+Look for ID `000` in the agent list. It represents the local manager. If the dashboard is still initializing, check indexer health and `sudo journalctl -u wazuh-dashboard -u wazuh-indexer -n 60`. Confirm available disk and memory before restarting services.
 
 ## First access
 

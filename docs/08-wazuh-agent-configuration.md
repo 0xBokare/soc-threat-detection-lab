@@ -2,7 +2,7 @@
 
 # 08 · Wazuh agent configuration
 
-### First sign-in and registration
+## First sign-in and registration
 
 From the Kali browser open the dashboard using its trusted HTTPS name. The lab used `https://10.39.148.1`. Screenshots show a browser trust warning. Verify the CA and hostname before entering credentials on a rebuild. Use the generated login, store it in a password manager and change the initial password through the supported administration workflow. The initial overview has no Windows agent. Local manager events can already populate that view.
 
@@ -24,6 +24,7 @@ Test-NetConnection 10.39.148.1 -Port 1514
 $msi = Join-Path $env:TEMP 'wazuh-agent-4.14.11-1.msi'
 Invoke-WebRequest -Uri 'https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.11-1.msi' -OutFile $msi
 Get-AuthenticodeSignature $msi | Format-List Status,SignerCertificate
+Get-FileHash $msi -Algorithm SHA256
 ```
 
 Inspect the signer and digest against the expected package before proceeding. Run the install once as administrator on an unenrolled guest.
@@ -50,7 +51,7 @@ Get-Content 'C:\Program Files (x86)\ossec-agent\ossec.log' -Tail 30
 
 ## Windows event channel
 
-On Windows, save a private copy of `C:\Program Files (x86)\ossec-agent\ossec.conf`. Check central agent policies for an existing subscription. Add the following once inside `ossec_config` if missing.
+Complete this step after [installing Sysmon](10-sysmon-installation.md#install-the-windows-sensor) and confirming that its Operational channel exists. On Windows, save a private copy of `C:\Program Files (x86)\ossec-agent\ossec.conf`. Check central agent policies for an existing subscription. Add the following once inside `ossec_config` if missing.
 
 ```xml
 <localfile>
@@ -60,7 +61,7 @@ On Windows, save a private copy of `C:\Program Files (x86)\ossec-agent\ossec.con
 </localfile>
 ```
 
-Run `Restart-Service WazuhSvc` as administrator. Check the agent log for channel errors, then follow [Case 003](../investigations/03-powershell-execution/README.md). Process command lines may contain confidential arguments. Restrict access to the channel and index.
+Run `Restart-Service WazuhSvc` as administrator. Check the agent log for channel errors, then [verify event forwarding](10-sysmon-installation.md#verify-windows-forwarding-separately-from-process-creation) before reviewing [case 003](../investigations/03-powershell-execution/README.md). Process command lines may contain confidential arguments. Restrict access to the channel and index.
 
 The subscription above is guidance for reproducing the observed EventChannel output. The original Windows XML was unavailable. [Captured agent settings](../configurations/wazuh/windows-agent-ossec.conf) are recorded separately.
 

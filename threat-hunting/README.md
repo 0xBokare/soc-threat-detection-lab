@@ -10,6 +10,6 @@ Begin with a hypothesis and an absolute time range. Compare the source, manager 
 | Did someone log in after the failures? | SSH process, account and client address | Accepted messages and session records |
 | Was the high-integrity child expected? | Parent GUID and command | Operator confirmation and child activity |
 | Was the new file approved? | Exact path and digest | Ticket, package transaction and audit record |
-| Why did one denial generate two alerts? | Source port, PID and event time | Original messages from both inputs |
+| Could both alerts describe the same denial? | Source port, PID and event time | Original messages from both inputs |
 
 [Query library](wazuh-dashboard-queries.md) · [Case studies](../investigations/README.md)

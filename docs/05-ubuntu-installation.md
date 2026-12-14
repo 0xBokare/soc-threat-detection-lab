@@ -27,7 +27,7 @@ If SSH is absent, install `openssh-server` using the Ubuntu package manager and 
 
 ![Custom login banner showing the transition from loopback to the guest address](../screenshots/01-infrastructure/04-ubuntu-issue-banner.png)
 
-### The login banner and headless workflow
+## Login banner and headless startup
 
 The original workflow backed up `/etc/issue` before adding an address display. Preserve the first backup. On a private lab console only, edit the file with `sudoedit /etc/issue` after running `sudo cp -n /etc/issue /etc/issue.backup`. The following version selects the interface explicitly. Substitute the actual guest NIC.
 

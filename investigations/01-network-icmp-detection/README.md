@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-The Windows guest received five replies from Ubuntu. Suricata identified an echo request on the Ubuntu interface, and Wazuh indexed the signature with both addresses intact.
+The Windows guest received five replies from Ubuntu. Suricata identified a matching echo request, but the Wazuh search also returned unrelated stream events. The signature ID distinguishes the ICMP traffic.
 
 ## 2. Incident Information
 
@@ -38,17 +38,25 @@ The ping summary measures replies. EVE records a sensor decision. The indexed do
 
 Reporter **ubantu (000)** · location `/var/log/suricata/eve.json` · decoder `json`.
 
-## 6. Controlled Attack Simulation
+## 6. Controlled Lab Test
 
 The operator ran `ping.exe -n 5 10.39.148.1` from the Windows guest. The summary shows five sent, five received and zero loss.
+
+<details>
+<summary>Figure 1 · Windows ping summary</summary>
 
 ![Windows reports five replies and zero loss.](evidence/01-windows-ping.png)
 
 *Figure 1. Windows reports five replies and zero loss.*
 
+</details>
+
 ## 7. Initial Alert Detection
 
 Use the dashboard overview only as a health check. Open Threat Hunting, remove the endpoint filter and start with `rule.id:100005`. The 42 hits include unrelated traffic.
+
+<details>
+<summary>Figures 2–4 · Dashboard overview and mixed signature results</summary>
 
 ![The dashboard overview provides context for the selected time range.](evidence/02-overview.png)
 
@@ -62,9 +70,11 @@ Use the dashboard overview only as a health check. Open Threat Hunting, remove t
 
 *Figure 4. The rule search returns both ICMP and stream alerts.*
 
+</details>
+
 ## 8. Alert Triage
 
-Focused search for the captured window in `wazuh-alerts-*`
+Use the following query in `wazuh-alerts-*` for the recorded time window.
 
 ```text
 rule.id:"100005" AND data.alert.signature_id:"1000001" AND data.src_ip:"10.39.148.140"
@@ -72,7 +82,7 @@ rule.id:"100005" AND data.alert.signature_id:"1000001" AND data.src_ip:"10.39.14
 
 The overview and broad hunting view include unrelated activity. After selecting `rule.id:100005` the 24-hour result contained 42 hits. At least four visible rows refer to stream retransmissions with SID 2210054. Filter on `data.alert.signature_id:"1000001"`, source, destination and time before counting echo requests. The decoded `data.alert.action` reads allowed, consistent with receipt of replies.
 
-The flow shows 740 bytes toward the server and 666 toward the client. The packet counts of ten and nine reflect a snapshot taken while the request was in flight. A difference of one at this point cannot establish packet loss. The Windows summary is the appropriate evidence for the five-request command.
+The flow shows 740 bytes toward the server and 666 toward the client. At the time of the alert, the flow counters recorded ten packets to the server and nine to the client. The difference alone cannot establish packet loss. The Windows summary is the appropriate evidence for the five-request command.
 
 ![The expanded document exposes the signature, addresses and ICMP type.](evidence/05-sid-1000001.png)
 
@@ -80,19 +90,13 @@ The flow shows 740 bytes toward the server and 666 toward the client. The packet
 
 ## 9. Technical Investigation
 
-### 9.1 Sender and sensor
+| Check | Evidence |
+|---|---|
+| Sender | Windows host `10.39.148.140` sent the request. Ubuntu agent `000` reported it. |
+| Destination | Ubuntu `10.39.148.1` received the packet on `enp0s3`. |
+| Packet type | ICMP type `8`, code `0` identifies an IPv4 echo request. |
 
-The EVE sender differs from the local reporting agent.
-
-### 9.2 Destination
-
-Destination 10.39.148.1 is the sensor itself.
-
-### 9.3 Traffic type
-
-An echo request has no target user. Review type and code.
-
-### 9.4 EVE inspection
+### EVE inspection
 
 1. Confirm that the destination belongs to the lab and the Ubuntu sensor is listening on `enp0s3`.
 2. The recorded Windows test used `ping.exe -n 5 10.39.148.1`. The console shows five sent, five received and zero loss.
@@ -105,15 +109,16 @@ sudo tail -n 5000 /var/log/suricata/eve.json | jq -c '
   {timestamp,in_iface,src_ip,dest_ip,icmp_type,alert}'
 ```
 
-### 9.5 Wazuh alert
+### Wazuh alert
 
-The flow began at 03:42:05.083341 UTC. The selected packet arrived at 03:45:17.260169 UTC. Type 8 and code 0 identify an echo request. The packet action was allowed. Suricata severity 3 and Wazuh level 5 belong to separate scoring systems.
+The flow began at 03:42:05.083341 UTC. The sensor timestamp for the selected packet was 03:45:17.260169 UTC. Type 8 and code 0 identify an echo request. The packet action was allowed. Suricata severity 3 and Wazuh level 5 belong to separate scoring systems.
 
-### 9.6 Flow correlation
+### Flow correlation
 
 The selected flow already counted ten packets toward the server. The dashboard also covers multiple tests. The capture supports visibility between these hosts, but the packet cannot be assigned uniquely to one five-request command. Agent 000 identifies the sensor host. The Windows address sits in the network payload.
 
-**Selected fields from the archived document**
+<details>
+<summary>View the saved alert excerpt</summary>
 
 ```json
 {
@@ -132,9 +137,11 @@ The selected flow already counted ten packets toward the server. The dashboard a
 }
 ```
 
+</details>
+
 ## 10. Incident Timeline
 
-UTC unless specified. Undated entries refer to the alert date.
+Times are in UTC on December 12, 2026 unless otherwise marked.
 
 | Time | Observation | Interpretation |
 |---|---|---|
@@ -148,8 +155,6 @@ UTC unless specified. Undated entries refer to the alert date.
 
 10.39.148.140 → 10.39.148.1 · enp0s3 · type 8/code 0 · SID 1000001 · flow 1483850831311661
 
-These are lab correlation values. Do not add them to a blocklist.
-
 ## 12. Detection Rule Analysis
 
 Suricata SID 1000001 tests request type 8. The Wazuh level-5 mapping also handles other signatures. Its original XML was unavailable.
@@ -162,7 +167,7 @@ A single-host connectivity test lacks evidence of remote system enumeration. T10
 
 ## 14. False Positive Assessment
 
-Monitoring checks generate the same packets. Compare the sender with the monitoring inventory. This test met the detector condition as intended.
+Monitoring checks generate the same packets. Compare the sender with the monitoring inventory.
 
 ## 15. Impact Assessment
 
@@ -180,11 +185,11 @@ No packet capture links a particular console request to this exact event. The se
 
 ## 18. Lessons Learned
 
-Count signatures inside the relevant time window. A rule ID shared by stream and ICMP events overstates the number of pings.
+Count signatures inside the relevant time window. Counting every rule 100005 match would include stream alerts and overstate the number of pings.
 
 ## 19. Final Investigation Conclusion
 
-The sensor and SIEM preserved the expected request fields. Close as a successful connectivity check. The supplied evidence does not establish successful compromise.
+The ping completed successfully. The saved alert confirms that Suricata and Wazuh captured the expected traffic. The available records do not tie the selected packet to a particular sequence number.
 
 ## 20. References
 

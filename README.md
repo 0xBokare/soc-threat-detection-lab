@@ -1,22 +1,24 @@
 # SOC Threat Detection Lab
 
-I built this security operations center (SOC) lab to investigate Windows and Linux activity. **Wazuh** brings together **Suricata** network alerts, **Sysmon** process events, SSH logs and file changes.
+**5 investigations** · **4 data sources** · **2 custom rules** · December 6–14, 2026
 
-**Reports** · [Executive summary](reports/executive-summary.md) · [Technical report](reports/technical-report.md) · [Full report (PDF, 15 pages)](reports/final-project-report.pdf)
+I built this security operations center (SOC) lab to follow Windows and Linux events from the source log to an analyst’s decision. **Wazuh** collected network alerts from **Suricata**, Windows process events from **Sysmon**, SSH authentication logs and file integrity events.
+
+**[SSH walkthrough](demo/README.md)** · [Executive summary](reports/executive-summary.md) · [Technical report](reports/technical-report.md) · [Project report (PDF, 15 pages)](reports/final-project-report.pdf)
 
 **Project index** · [Investigations](#investigations) · [Lab guide](#lab-guide) · [Analyst resources](#analyst-resources) · [Validation](#validation) · [Architecture](#architecture)
 
 ## Investigations
 
-> **Start with SSH.** My [first search](investigations/02-ssh-authentication-failures/README.md) returned no results. A [later test](investigations/05-custom-detection/README.md) produced two alerts for one documented denial. Both cases show why I check the source logs before counting login attempts.
+> **How many login attempts do six alerts represent?** A filter hid the Ubuntu events in my first search. After I cleared it, Wazuh showed six records. I could verify one against the journal. The other five require their original messages to count distinct attempts.
 
 | Investigation | Finding and screenshot |
 |---|---|
-| [001 · ICMP traffic](investigations/01-network-icmp-detection/README.md) | [Suricata signature 1000001](investigations/01-network-icmp-detection/evidence/05-sid-1000001.png) matched a Windows ping to Ubuntu. |
+| [001 · ICMP traffic](investigations/01-network-icmp-detection/README.md) | [Suricata signature 1000001](investigations/01-network-icmp-detection/evidence/05-sid-1000001.png) identified an echo request from Windows to Ubuntu. |
 | [002 · SSH failures](investigations/02-ssh-authentication-failures/README.md) | Removing a Windows agent filter revealed [six Ubuntu alerts](investigations/02-ssh-authentication-failures/evidence/06-six-results.png). |
 | [003 · PowerShell](investigations/03-powershell-execution/README.md) | [Sysmon Event ID 1](investigations/03-powershell-execution/evidence/03-event-1.png) linked a PowerShell child process to the test marker. |
 | [004 · File integrity](investigations/04-file-integrity-monitoring/README.md) | Wazuh detected a [new file in `/etc`](investigations/04-file-integrity-monitoring/evidence/09-file-details.png). Its SHA-256 hash matched the test content. |
-| [005 · Custom SSH rule](investigations/05-custom-detection/README.md) | Rule 100200 raised [two level-10 alerts](investigations/05-custom-detection/evidence/02-paired-alerts.png) 80 ms apart for the designated source. |
+| [005 · Custom SSH rule](investigations/05-custom-detection/README.md) | Rule 100200 generated [two level-10 alerts](investigations/05-custom-detection/evidence/02-paired-alerts.png) 80 ms apart for the Kali address. |
 
 [Rule IDs and JSON alerts](investigations/README.md) · [MITRE ATT&CK mapping](reports/mitre-attack-mapping.md)
 
@@ -43,10 +45,10 @@ Kali Linux hosted two VirtualBox guests. Ubuntu ran Wazuh and Suricata. Windows 
 
 ## Validation
 
-**All five controlled tests produced the expected alerts.** The lab had one enrolled endpoint. I did not measure false positives or test the response playbooks.
+**All five controlled tests produced the expected alerts.** Each case includes one saved alert, a timeline and a decision. The tests covered one Windows endpoint and the Ubuntu manager. I did not measure a false positive rate or test the playbooks in a live incident.
 
 - [Test results and supporting evidence](validation/detection-test-matrix.md) · [Open detection gaps](validation/detection-gaps.md)
-- [Setup screenshots](screenshots/README.md) · [Evidence manifest (CSV)](validation/evidence-manifest.csv) · [Walkthrough outline](demo/README.md)
+- [Setup screenshots](screenshots/README.md) · [Evidence manifest (CSV)](validation/evidence-manifest.csv)
 
 Run the [offline checker](validation/check_evidence.py) from the repository root with Python 3.9 or later to verify 57 evidence hashes, five saved alerts and the documentation links.
 
@@ -62,4 +64,4 @@ python3 validation/check_evidence.py
 
 ---
 
-**Balaji Subhash Bokare** · [GitHub](https://github.com/0xBokare) · [LinkedIn](https://www.linkedin.com/in/0xBokare/) · [MIT license](LICENSE) · [Back to top](#soc-threat-detection-lab)
+**Balaji Subhash Bokare** · [GitHub](https://github.com/0xBokare) · [LinkedIn](https://www.linkedin.com/in/0xBokare/) · [MIT License](LICENSE) · [Back to top](#soc-threat-detection-lab)
