@@ -22,7 +22,7 @@ The journal supplied the SOC-002 sample. SOC-005 used a file record. For a new d
 </localfile>
 ```
 
-When both inputs are required, retain source locations and group matching records during analysis. Avoid disabling the entire journal subscription to address SSH duplicates.
+When both inputs are required, retain source locations and group matching records during analysis. Avoid disabling the entire journal subscription to address possible SSH overlap.
 
 ## Real-time integrity monitoring
 

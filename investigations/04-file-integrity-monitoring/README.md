@@ -1,4 +1,4 @@
-[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/unauthorized-file-modification.md)
+[Project index](../../README.md#investigations) · [Ticket SOC-004](../../incident-tickets/SOC-004.md) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/unauthorized-file-modification.md)
 
 # Investigation 004 — File integrity monitoring
 
@@ -136,6 +136,8 @@ The event type is `added`, mode `realtime`, owner and group `root`, permissions 
 
 The digest matches the exact bytes shown above. The recorded owner is `root`, but identifying the process or operator that wrote the file would require audit data.
 
+The nearby sudo rows are useful pivots. To attribute a write, require a matching host, time, object and process in an audit record. Treat the inode as time-bound because it can be reused.
+
 <details>
 <summary>View the saved alert excerpt</summary>
 
@@ -195,6 +197,8 @@ Legitimate package changes can add files under /etc. Check the change ticket and
 The controlled change created one marker. No evidence shows a service consumed it or that a protected configuration was replaced.
 
 ## 16. Recommended Incident Response
+
+**Escalation decision** — Close the expected addition at L1. A conflicting digest or unapproved service change would require escalation.
 
 For an unexplained addition, preserve metadata and compare the path with change tickets, package logs and audit records. Prioritize files consumed by privileged services. Remove a test file only after verifying its path, ownership and digest and retaining the evidence.
 

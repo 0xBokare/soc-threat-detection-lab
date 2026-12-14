@@ -1,4 +1,4 @@
-[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/suspicious-powershell-response.md)
+[Project index](../../README.md#investigations) · [Ticket SOC-003](../../incident-tickets/SOC-003.md) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/suspicious-powershell-response.md)
 
 # Investigation 003 — PowerShell execution
 
@@ -125,6 +125,8 @@ Sysmon record 50 gives the creation time as 03:58:51.539 UTC. Parent PID 7380 la
 
 The Wazuh timestamp follows process creation by 2.889 seconds. This difference includes any clock offset and does not measure dashboard latency. Rule 92027 describes the nested interpreter. The marker identifies this specific run. ATT&CK T1059.001 describes the execution mechanism.
 
+`data.win.system.processID` is 2036 in the provider metadata. Use `data.win.eventdata.processId` for child 7396. For a parent lookup, match the recorded parent GUID to a separate creation event on this endpoint.
+
 <details>
 <summary>View the saved alert excerpt</summary>
 
@@ -174,6 +176,8 @@ Administrative scripts commonly spawn child shells. Verify the parent, token, sc
 The command printed a string. The sample provides no evidence of persistence, payload retrieval or data access.
 
 ## 16. Recommended Incident Response
+
+**Escalation decision** — Close the marker at L1. Keep the earlier event separate unless its own command and process lineage become available.
 
 Administration scripts can launch nested shells. For an unexplained event, verify the account, parent chain and script origin, then pivot on the child GUID for network or file activity. Escalate an unexpected elevated chain with corroborating activity. Avoid suppressing all PowerShell children.
 

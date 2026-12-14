@@ -2,6 +2,8 @@
 
 # 02 · Lab requirements
 
+For a new build, use the [isolated deployment guide](../configurations/examples/README.md). The screenshots document the original hardware limits.
+
 ## Media and host preparation
 
 1. Keep the physical Kali installation. No additional Kali VM is needed for the demonstrated topology. Record the host state before allocating guest memory.

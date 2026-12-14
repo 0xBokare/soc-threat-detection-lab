@@ -1,0 +1,49 @@
+<!-- Lab candidates only. Load separately from the historical source override. -->
+<group name="soc_lab_experimental,">
+  <rule id="100210" level="8" frequency="5" timeframe="120">
+    <if_sid>5760</if_sid>
+    <if_matched_sid>5760</if_matched_sid>
+    <same_srcip />
+    <description>Lab SSH failure cluster from one source</description>
+    <mitre><id>T1110</id></mitre>
+    <group>ssh_failure_cluster,</group>
+  </rule>
+
+  <rule id="100211" level="10" frequency="2" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100210</if_matched_sid>
+    <same_srcip />
+    <description>Lab SSH success from a recent failure-cluster source</description>
+    <group>ssh_success_review,</group>
+  </rule>
+
+  <rule id="100212" level="8">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\(?:winword|excel|powerpnt)\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(?:powershell|pwsh)\.exe$</field>
+    <description>Lab Office application launched PowerShell</description>
+    <mitre><id>T1059.001</id></mitre>
+    <group>office_powershell,</group>
+  </rule>
+
+  <rule id="100213" level="7">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">^/(?:etc/ssh/sshd_config|var/lib/soc-lab/critical/policy\.conf)$</field>
+    <description>Lab sensitive file addition</description>
+    <group>sensitive_path_change,</group>
+  </rule>
+
+  <rule id="100214" level="9">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/(?:etc/ssh/sshd_config|var/lib/soc-lab/critical/policy\.conf)$</field>
+    <description>Lab sensitive file modification</description>
+    <group>sensitive_path_change,</group>
+  </rule>
+
+  <rule id="100215" level="9">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">^/(?:etc/ssh/sshd_config|var/lib/soc-lab/critical/policy\.conf)$</field>
+    <description>Lab sensitive file deletion</description>
+    <group>sensitive_path_change,</group>
+  </rule>
+</group>

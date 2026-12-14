@@ -1,0 +1,16 @@
+<!-- Example only. Merge children after checking for existing subscriptions. -->
+<ossec_config>
+  <localfile>
+    <location>journald</location>
+    <log_format>journald</log_format>
+  </localfile>
+  <localfile>
+    <location>/var/log/suricata/eve.json</location>
+    <log_format>json</log_format>
+  </localfile>
+  <syscheck>
+    <disabled>no</disabled>
+    <alert_new_files>yes</alert_new_files>
+    <directories realtime="yes">/var/lib/soc-lab/critical</directories>
+  </syscheck>
+</ossec_config>

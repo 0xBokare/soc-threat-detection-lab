@@ -2,6 +2,8 @@
 
 # Technical report · 6–14 December 2026
 
+> **Report status** — This Markdown report is current. The [15-page PDF](final-project-report.pdf) is historical and **requires manual revision**. No editable report source or build process was included. Revise page 1 to treat input overlap as one hypothesis, page 5 to remove the implied timing guarantee and page 6 to avoid assigning both records to one source event. Add separate offline, native and live validation results before reissuing it.
+
 ## Scope and method
 
 Kali hosted the Windows and Ubuntu guests in VirtualBox. Ubuntu combined the manager, indexer, dashboard and network sensor. Compare alert timestamps in UTC with browser timestamps in IST. This review uses 30 case screenshots, 22 setup screenshots and five selected alert documents. See the [evidence manifest](../validation/evidence-manifest.csv).
@@ -52,12 +54,18 @@ The digest corroborates the content described in the notes. Ownership alone cann
 
 ### Custom SSH detection
 
-The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. The manager recorded the first alert at 03:27:24.776 UTC and the second at 03:27:24.856 UTC. The notes suggest that `auth.log` and `journald` both supplied the message. Only the first alert has a saved source location, so the second remains unverified.
+The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, target `ubantu` and client port 57034. The manager recorded the first alert at 03:27:24.776 UTC and the second at 03:27:24.856 UTC. One hypothesis is that the journal and file collectors forwarded the same message. Only the first alert has a saved source location, so the second remains unverified.
 
 The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier SSH case matched rule 5760. Replay the raw line on the target ruleset to verify the actual chain.
 
 **Decision** — Rule 100200 matched the designated source. To close the remaining questions, compare both original records and verify that an event from a different source does not trigger this rule.
 
+## Detection engineering review
+
+The [source rules](../rules/README.md) answer narrow questions. SID 1000001 filters on ICMP type and destination scope without testing the code. Rule 100200 tests a decoded source under 5716. Neither contains a recurrence condition. The Ubuntu inventory represents the central server, with a single enrolled Windows endpoint. The sensor's position cannot demonstrate network-wide coverage.
+
+The [experimental branch of the catalog](../rules/experimental/README.md) separates five proposed behaviors into six Wazuh rules and one Suricata signature. The [offline model](../validation/detection-test-matrix.md#independent-checks) matched 43 synthetic expectations. One repeated input can take a stream from four qualifying records to five without proving a fifth distinct attempt. Native selection, end-to-end delivery and normal operational volume remain unmeasured.
+
 ## Operational follow-up
 
-Review [startup and collection failures](../docs/14-troubleshooting.md) before extending coverage. Preserve a different-source SSH control and collect the second record before enabling recurrence logic. Review the original Sysmon XML against the supported schema. Document file modification and deletion separately. [Open gaps](../validation/detection-gaps.md) · [ATT&CK review](mitre-attack-mapping.md)
+Review [startup and collection failures](../docs/14-troubleshooting.md) before extending coverage. Preserve a different-source SSH control and collect the second record before enabling recurrence logic. Recover the original Sysmon XML if available and compare its schema with the binary. Document file modification and deletion separately. [Open gaps](../validation/detection-gaps.md) · [ATT&CK review](mitre-attack-mapping.md)

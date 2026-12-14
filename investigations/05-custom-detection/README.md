@@ -1,4 +1,4 @@
-[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
+[Project index](../../README.md#investigations) · [Ticket SOC-005](../../incident-tickets/SOC-005.md) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
 
 # Investigation 005 — Custom SSH detection
 
@@ -118,6 +118,8 @@ The auth.log message at 03:27:24.366716 UTC identifies sshd-session PID 5096, ta
 
 The parent condition checks the same event. No frequency or time window appears in the rule. T1110 is a context tag and the elevated score reflects the local policy. The earlier SSH case matched rule 5760. Replay the raw line on the target ruleset to verify the actual chain.
 
+Compare both document IDs and source messages before grouping. Port 57034, PID 5096 and the source timestamp can disprove a pairing if any differ. The 80 ms interval describes manager alert times only.
+
 <details>
 <summary>View the saved alert excerpt</summary>
 
@@ -162,6 +164,8 @@ A reused DHCP lease could assign the lab address to another host. Verify lease o
 The recorded access was rejected. A possible duplicate can inflate alert counts and trigger premature escalation.
 
 ## 16. Recommended Incident Response
+
+**Escalation decision** — Close the known test at L1. Track the second record as a collection question. Escalate a distinct unapproved session separately.
 
 Verify address ownership before attributing an event to Kali. Reassigned addresses and shared gateways can mislead. Compare both original messages before grouping them. Require repeated distinct failures or supporting evidence before escalating as suspected brute force.
 

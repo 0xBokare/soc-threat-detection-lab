@@ -1,4 +1,4 @@
-[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/suspicious-network-activity.md)
+[Project index](../../README.md#investigations) · [Ticket SOC-001](../../incident-tickets/SOC-001.md) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/suspicious-network-activity.md)
 
 # Investigation 001 — ICMP network detection
 
@@ -117,6 +117,8 @@ The flow began at 03:42:05.083341 UTC. The sensor timestamp for the selected pac
 
 The selected flow already counted ten packets toward the server. The dashboard also covers multiple tests. The capture supports visibility between these hosts, but the packet cannot be assigned uniquely to one five-request command. Agent 000 identifies the sensor host. The Windows address sits in the network payload.
 
+Correlate the sensor identity, `data.flow_id`, address pair and packet time together. The counter of packets to the server cannot substitute for the count of SID 1000001 alerts.
+
 <details>
 <summary>View the saved alert excerpt</summary>
 
@@ -174,6 +176,8 @@ Monitoring checks generate the same packets. Compare the sender with the monitor
 The packet was allowed. The provided traffic shows connectivity and no demonstrated disruption.
 
 ## 16. Recommended Incident Response
+
+**Escalation decision** — Close at L1. Reopen if destination breadth or service impact falls outside the agreed connectivity check.
 
 Health checks and troubleshooting generate this traffic routinely. Compare the sender with monitoring inventory and examine destination counts over time. Investigate unexpected breadth or sustained volume. A single request provides insufficient evidence for a discovery technique or an intrusion.
 

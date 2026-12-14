@@ -1,4 +1,4 @@
-[Project index](../../README.md#investigations) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
+[Project index](../../README.md#investigations) · [Ticket SOC-002](../../incident-tickets/SOC-002.md) · [All cases](../README.md) · [Indexed alert](logs/alert.json) · [Response guide](../../playbooks/ssh-brute-force-response.md)
 
 # Investigation 002 — SSH authentication failures
 
@@ -129,6 +129,8 @@ At 04:31:55 UTC, sshd-session PID 7207 recorded a failed password for `ubantu` f
 
 The manager recorded the event under local agent `000`. The pinned Windows filter excluded it from the search. Compare source time, account, process, port and location before counting distinct attempts. T1110.001 and T1021.004 are alert annotations. This record establishes neither a successful login nor lateral movement.
 
+The three visible password messages for PID 7207 give a local comparison set. Assign each indexed row to a message only when its time, port and payload agree. Keep PAM summaries separate from password rejections.
+
 <details>
 <summary>View the saved alert excerpt</summary>
 
@@ -173,6 +175,8 @@ An outdated service credential or typing error can cause repeated failures. Chec
 Authentication was denied in the selected messages. The excerpt cannot rule out other sessions.
 
 ## 16. Recommended Incident Response
+
+**Escalation decision** — Close the authorized denial at L1. Refer the missing exports for telemetry review and reopen for unexplained successful access.
 
 Check accepted sessions from the same source and account immediately before and after the failures. Confirm whether the analyst or an automation job owned the session. Escalate unexpected success after failures, multiple affected accounts or a source outside the approved lab.
 

@@ -4,7 +4,7 @@
 
 ## Start with the original selection logic
 
-Two source rules can be recovered directly. The [sensor rule](../rules/suricata/local.rules) identifies a packet. The [local Wazuh rule](../rules/wazuh/local_rules.xml) assigns a higher level to a specific SSH source. The other IDs below were visible in results. Their complete XML was unavailable. [Detection catalog](../rules/detection-catalog.md)
+Two source rules can be recovered directly. The [sensor rule](../rules/suricata/local.rules) identifies a packet. The [local Wazuh rule](../rules/wazuh/local_rules.xml) assigns a higher level to a specific SSH source. Results also show other IDs. The original local XML for 100005 and 100503 was unavailable. [Detection catalog](../rules/detection-catalog.md)
 
 ### From a packet to an indexed alert
 
@@ -39,6 +39,10 @@ jq -r '._source.full_log' investigations/05-custom-detection/logs/alert.json
 ## Process and file rules
 
 Rule 92027 is supported by nested process creation on the Windows guest. A broad process-image rule might take precedence over an ancestry check. Preserve the two observed outcomes separately. Rule 554 records an added entry. It establishes neither a write by a specific person nor a subsequent edit.
+
+## Experimental controls
+
+[Seven lab candidates](../rules/experimental/README.md) have separate IDs and test cases. Follow the [manual validation guide](../validation/manual-lab.md) before interpreting any proposed behavior as a working detection.
 
 ## Change-control checklist
 

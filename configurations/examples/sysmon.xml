@@ -1,0 +1,10 @@
+<!-- New disposable-lab policy. This is not the historical sysconfig.xml. -->
+<Sysmon schemaversion="4.91">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch="include">
+      <Image condition="end with">\powershell.exe</Image>
+      <Image condition="end with">\pwsh.exe</Image>
+    </ProcessCreate>
+  </EventFiltering>
+</Sysmon>

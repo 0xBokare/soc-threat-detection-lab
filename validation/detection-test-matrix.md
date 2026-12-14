@@ -2,7 +2,9 @@
 
 # Detection test matrix
 
-A pass requires a recorded positive event with the expected behavior and corresponding indexed evidence. The tests were reviewed retrospectively. Each row represents one use case regardless of document count. There are four activity types and one additional source-specific policy test.
+For the historical rows, PASS requires a recorded positive event with the expected behavior and corresponding indexed evidence. The tests were reviewed retrospectively. Each row represents one use case regardless of document count. There are four activity types and one additional source-specific policy test.
+
+## Archived positives
 
 | Case | Rule | Expected | Observed | Evidence | Result |
 |---|---|---|---|---|---|
@@ -14,16 +16,43 @@ A pass requires a recorded positive event with the expected behavior and corresp
 
 **All five recorded positive checks passed.** The SSH baseline confirmed a rejected login under rule 5760. The file integrity test confirmed only the addition of the marker file.
 
-## Additional tests
+## Independent checks
 
-| Control | Expected outcome | Status |
+| Layer | Input and decision | Result |
 |---|---|---|
-| ICMP | Compare an authorized saved request and reply against the sensor rule. Only type 8 should match. | Not run or not retained |
-| SSH | Group archived records by host, original time, PID, account, source and port. Preserve conflicting rows. | Not run or not retained |
-| PowerShell | Export the local rules and compare a benign child with a different parent. Confirm 92027 selection. | Not run or not retained |
-| FIM | In a disposable directory observe separate changes and deletion. Capture action and actor evidence independently. | Not run or not retained |
-| Custom rule | Run offline controls. Export both records and compare original messages before counting. | Not run or not retained |
+| Historical integrity | Published CSV, file hashes, saved fields, case sections and local navigation | PASS |
+| Offline model | 43 named synthetic expectations executed in JavaScript, including a Node run in GitHub Actions | PASS |
+| Native detection engines | Wazuh analysis, logtest, Sysmon policy acceptance and Suricata rule and PCAP checks | NOT RUN |
+| Fresh end-to-end delivery | Lab source → collector → manager → searchable document for each control | NOT RUN |
+| Historical reconstruction | Other five 5760 exports, second 100200 export, local 100005 and 100503 XML, original Sysmon policy | EVIDENCE UNAVAILABLE |
 
-Case 005 counts as one test even though the manager recorded two alerts. The five follow-up controls remain outside the pass count. These results cannot establish a false positive rate, recall or response time.
+### Reading the fixtures
 
-For offline integrity checks, run `python3 validation/check_evidence.py` at the repository root. It validates archived fields, hashes, links and rule extracts. Native Wazuh and Suricata tests remain distinct.
+[Synthetic logtest lines](fixtures/ssh-logtest.txt) · [Inputs and expected outputs](fixtures/synthetic.json) · [Offline runner](run-fixtures.mjs) · [Candidate tests by ID](../rules/experimental/README.md#test-contract)
+
+| Set | Expected behavior | Model result |
+|---|---|---|
+| I1–I4 | Historical type 8 matches toward HOME_NET, even with an unusual code. Reply and outside destination miss. | PASS |
+| S1–S3 | 100200 requires both the specified parent and source. | PASS |
+| D1–D4 | Same comparison keys give a candidate pair. Port or outcome conflicts stay distinct. A missing PID leaves the pair incomplete. | PASS |
+| A1–A10 | Count failure rows by source, inspect later successes and test expiration. A10 deliberately repeats a row to illustrate premature triggering. | PASS |
+| P1–P6 | Direct Office parent and PowerShell child qualify. Nested PowerShell, unrelated child, lookalike name and wrong event miss. | PASS |
+| F1–F8 | Exact monitored paths select different addition, modification and deletion branches. Backup filenames miss. | PASS |
+| R1–R8 | Count qualifying requests by source. Check under-threshold, timing, split-source, type, code, scope and suppression. | PASS |
+
+All inputs here are synthetic. Sequence tuples contain elapsed seconds, source address and assumed parent ID for one reporting host. Rate inputs use elapsed seconds and an explicit final sender. `home` indicates destination membership. No packets are sent. A fixture's `expect` lists only target decisions. D1–D4 are triage labels, never permission to delete records. Model time windows and simplified state do not reproduce decoder selection, live clocks, native correlation resets or packet parsing.
+
+## Reproduce the offline checks
+
+From the repository root use Python 3.9+ and a maintained Node.js release. The Python and JavaScript checks use standard libraries. The [validator regression tests](test_checker.py) supply invalid inputs in memory.
+
+```sh
+python3 -IB validation/check_evidence.py
+python3 -IB -m unittest discover -s validation -p 'test_*.py'
+node validation/run-fixtures.mjs
+bash -n scripts/health-linux.sh
+```
+
+The [workflow](../.github/workflows/validate.yml) runs with read-only repository permissions. The checker parses JSON and XML, recognizes two comment-only historical notes, checks the CSV against the evidence folders, and verifies pinned historical rules and the normalized manifest digest. It follows the repository's inline Markdown links and plain headings. It does not verify external URLs or evaluate the proposed DQL.
+
+For the next run, follow the [manual guide](manual-lab.md). Record **FAIL** on a mismatch and **BLOCKED** for a missing prerequisite. Preserve negative results. Count the December 14 pair as one exercise. The sample cannot support an accuracy, recall, false positive rate or response time estimate.

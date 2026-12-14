@@ -12,6 +12,12 @@ Open a case to review the investigation. Each JSON link opens one saved Wazuh al
 | [004 · File integrity](04-file-integrity-monitoring/README.md) | Syscheck | 554 | 5 | [JSON](04-file-integrity-monitoring/logs/alert.json) · [Screenshots](04-file-integrity-monitoring/evidence/) |
 | [005 · Custom SSH rule](05-custom-detection/README.md) | SSH auth.log | 100200 | 10 | [JSON](05-custom-detection/logs/alert.json) · [Screenshots](05-custom-detection/evidence/) |
 
+## L1 tickets
+
+[SOC-001](../incident-tickets/SOC-001.md) · [SOC-002](../incident-tickets/SOC-002.md) · [SOC-003](../incident-tickets/SOC-003.md) · [SOC-004](../incident-tickets/SOC-004.md) · [SOC-005](../incident-tickets/SOC-005.md)
+
+The tickets record retrospective triage decisions. P3 means review the context and P4 means routine verification. These local priorities describe review order, with no implied service-level agreement. Detection time comes from the alert timestamp. No analyst assignment, handling duration or completed containment is inferred.
+
 ## Reading the evidence
 
 - **Time zones.** The captured dashboard used India Standard Time (UTC+05:30). Case timelines use UTC unless marked otherwise.

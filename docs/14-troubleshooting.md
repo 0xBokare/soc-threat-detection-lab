@@ -9,7 +9,7 @@ The links below pair symptoms with diagnostic checks and the evidence available 
 | Services | [Manager timeout](#1-manager-startup-timeout) · [Dashboard unavailable](#2-dashboard-server-not-ready) |
 | Network | [Missing Suricata alerts](#3-suricata-alerts-missing) · [Invalid EVE JSON](#4-invalid-eve-json) |
 | Windows | [Missing Sysmon records](#5-sysmon-records-missing) · [Agent connectivity](#6-agent-connectivity-and-identity) |
-| SSH | [Empty search](#7-dashboard-shows-zero-ssh-hits) · [Duplicate alerts](#8-custom-rule-selection-and-duplicate-alerts) · [Check the index](#read-only-index-cross-check) |
+| SSH | [Empty search](#7-dashboard-shows-zero-ssh-hits) · [Paired alerts](#8-custom-rule-selection-and-paired-alerts) · [Check the index](#read-only-index-cross-check) |
 | Files | [Missing file integrity alert](#9-missing-fim-alert) |
 
 ## 1. Manager startup timeout
@@ -121,18 +121,18 @@ sudo jq -c 'select(.rule.id=="5760") | [.timestamp,.agent.id,.location]' /var/os
 
 **Prevention** — Start with an absolute date and all agents. Pin a filter only after checking reporter identity.
 
-## 8. Custom rule selection and duplicate alerts
+## 8. Custom rule selection and paired alerts
 
-**Symptom** — The baseline ended at 5760, but the new rule used 5716. One denial yielded two custom records.
+**Symptom** — The baseline ended at 5760, but the new rule used 5716. Two custom records appeared near one documented denial.
 
-**Root cause** — The two cases used different source records. The custom rule explicitly requires parent 5716. Overlapping journal and file collection could explain the paired alerts, but the second location is unverified.
+**Assessment** — The two cases used different source records. The custom rule explicitly requires parent 5716. Overlapping journal and file collection could explain the paired alerts, but the second location is unverified.
 
 ```bash
 sudo /var/ossec/bin/wazuh-analysisd -t
 sudo /var/ossec/bin/wazuh-logtest
 ```
 
-**Resolution and evidence** — The recorded level-10 match establishes the positive case. Compare both raw locations and decoder paths before concluding that the stream is deduplicated. [View capture](../investigations/05-custom-detection/evidence/02-paired-alerts.png)
+**Resolution and evidence** — The recorded level-10 match establishes the positive case. Compare both raw locations and decoder paths before counting distinct attempts. [View capture](../investigations/05-custom-detection/evidence/02-paired-alerts.png)
 
 **Prevention** — Maintain a unique ID register, test negative inputs and normalize duplicate events before counting.
 

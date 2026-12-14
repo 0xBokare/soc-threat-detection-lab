@@ -9,4 +9,4 @@
 
 These files contain the lab-specific logic. Do not overwrite an existing manager file with the single-rule extract. The [Windows agent](../configurations/wazuh/windows-agent-ossec.conf) and [Sysmon](../configurations/sysmon/sysmon-config.xml) files contain evidence notes only. The original XML for rules 100005 and 100503 was unavailable, so their descriptions in the catalog reflect observed alerts.
 
-[Catalog](detection-catalog.md) · [Review and rollback](../docs/12-detection-engineering.md) · [Acceptance tests](../validation/detection-test-matrix.md)
+[Experimental rules and test cases](experimental/README.md) · [Catalog](detection-catalog.md) · [Review and rollback](../docs/12-detection-engineering.md) · [Acceptance tests](../validation/detection-test-matrix.md)

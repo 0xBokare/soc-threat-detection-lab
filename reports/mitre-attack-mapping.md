@@ -15,3 +15,9 @@
 The SSH sample includes [T1021.004](https://attack.mitre.org/techniques/T1021/004/) because the transport was SSH. The selected event is a rejection. An accepted session and evidence of use would be needed for a lateral movement finding. The custom SSH exercise overlaps with the baseline case. Counting both as independent adversary techniques would inflate coverage.
 
 No technique is assigned to the marker file. A claim involving persistence would require evidence of a relevant location, effect and objective. [ATT&CK Enterprise](https://attack.mitre.org/)
+
+## Proposed coverage
+
+Rule 100210 uses T1110 as a triage hypothesis, subject to distinct failures and source attribution. Rule 100211 correlates a later success. Confirm account ownership and session activity before assigning any technique. Rule 100212 retains T1059.001 for interpreter execution. The three file branches and the ICMP threshold have no technique assigned. An event count or a path alone cannot establish an adversary objective.
+
+[Experimental rule rationale](../rules/experimental/README.md) · [Historical evidence](../validation/detection-test-matrix.md)
